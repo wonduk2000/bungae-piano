@@ -378,12 +378,21 @@ const day=(k=today())=>S.log.days[k]||(S.log.days[k]={sec:0,reps:{},steps:{}});
 
 /* ---------- audio ---------- */
 let AC=null,master=null;
-function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.45;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination)}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
-function tone(m,when,len=1,vol=.5){const ac=audio();if(!ac)return;const t=when??ac.currentTime,f=440*2**((m-69)/12);
- const g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*8),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*2),t+len);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(vol*.3,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+len+.4);
- [['triangle',1,1],['sine',2,.3],['sine',3,.1],['sine',4,.05]].forEach(([ty,h,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=f*h;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+len+.5)});
- lp.connect(g);g.connect(master)}
+let voices=[];
+function audio(){if(!AC){try{const C=window.AudioContext||window.webkitAudioContext;try{AC=new C({latencyHint:'playback'})}catch(e){AC=new C()}
+ master=AC.createGain();master.gain.value=.32;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.3;
+ const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=10;c.ratio.value=6;c.attack.value=.004;c.release.value=.2;
+ master.connect(lp);lp.connect(c);c.connect(AC.destination)}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(m,when,len=1,vol=.5){const ac=audio();if(!ac)return;const t=Math.max(when??ac.currentTime,ac.currentTime),f=440*2**((m-69)/12);
+ len=Math.min(Math.max(.2,len),2.2);const end=t+len+.25;
+ // 오래된 소리 정리 + 동시에 울리는 소리 수 제한(너무 많으면 지지직거림)
+ const now=ac.currentTime;voices=voices.filter(v=>v.end>now);
+ while(voices.length>=40){const v=voices.shift();try{v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(0,now,.015);v.o1.stop(now+.08);v.o2.stop(now+.08)}catch(e){}}
+ const g=ac.createGain(),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();
+ o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.22;
+ const v0=vol*(m<48?.8:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v0,t+.006);g.gain.setTargetAtTime(v0*.35,t+.01,.12);g.gain.setTargetAtTime(0,t+len,.07);
+ o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o1.start(t);o2.start(t);o1.stop(end);o2.stop(end);
+ voices.push({g,o1,o2,end})}
 function click(when,acc){const ac=audio();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(acc?.35:.2,when);g.gain.exponentialRampToValueAtTime(.001,when+.05);o.connect(g);g.connect(master);o.start(when);o.stop(when+.06)}
 
 /* ---------- keyboard (no labels, like a real piano) ---------- */
@@ -433,7 +442,7 @@ async function renderMei(tid,box){const tok=++renderTok,pc=piece;box.removeAttri
    if(e.off)for(const id of e.off){const nt=open[id];if(nt){nt.d=Math.max(.05,q-nt.b);delete open[id]}}
    if(e.on&&e.on.length){const want=[[],[]],els=[];for(const id of e.on){const m=P(id);if(m==null)continue;const h=(st[id]||1)===1?0:1;const nt={m,b:q,d:.5};tracks[h].push(nt);open[id]=nt;want[h].push(m);const el=document.getElementById(id);if(el)els.push(el)}events.push({b:q,els,want})}
    total=Math.max(total,q)}
-  MS=ms.length?ms:[0];nMeas=MS.length;vis=true;$('loopA').max=$('loopB').max=nMeas;if(+$('loopB').value>nMeas)$('loopB').value=nMeas;
+  MS=ms.length?ms:[0];nMeas=MS.length;if(MS.length>2)mb=Math.max(1,Math.round((MS[2]-MS[1])*2)/2);vis=true;$('loopA').max=$('loopB').max=nMeas;if(+$('loopB').value>nMeas)$('loopB').value=nMeas;
   $('status').textContent=`${pc.title} 전곡 · ${n}쪽 · 마디 ${nMeas}개(반복 포함). 악보: Craig Stuart Sapp 디지털 에디션 (CC BY-NC-SA 4.0)`;
  }catch(e){if(tok===renderTok)box.innerHTML='<p style="padding:24px">전곡 악보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.</p>'}}
 let curEls=[];
@@ -451,15 +460,16 @@ function bpm(){return +$('bpm').value}
 function start(){stop();const ac=audio();if(!ac||!vis)return;timer.autoStart();
  const [r0,r1]=range(),len=r1-r0,spb=60/bpm(),notes=[];tracks.forEach((tr,i)=>{if(useHand(i))tr.forEach(n=>{if(n.b>=r0-1e-4&&n.b<r1-1e-4)notes.push(n)})});notes.sort((a,b)=>a.b-b.b);
  const t0=ac.currentTime+.15+mb*spb;play={t0,spb,r0,len,notes,idx:0,pass:0,clickK:-mb,iv:0,raf:0};
- play.iv=setInterval(sched,25);sched();play.raf=requestAnimationFrame(frame);
+ play.iv=setInterval(sched,50);sched();play.raf=requestAnimationFrame(frame);
  $('playBtn').textContent='■ 멈춤';$('status').textContent=`한 마디 세고 시작해요 · ${hand==='both'?'양손':hand==='rh'?'오른손':'왼손'} · 빠르기 ${bpm()}${loop?` · ${$('loopA').value}~${$('loopB').value}마디 반복`:''}`}
-function sched(){const p=play;if(!p)return;const now=AC.currentTime,hz=now+.25;
- while(true){if(p.idx>=p.notes.length){if(loop){p.idx=0;p.pass++}else break}const n=p.notes[p.idx],t=p.t0+(p.pass*p.len+n.b-p.r0)*p.spb;if(t>hz)break;if(!muted)tone(n.m,t,Math.max(.25,n.d*p.spb*.95),.42);p.idx++}
+function sched(){const p=play;if(!p)return;const now=AC.currentTime,hz=now+.6;
+ while(true){if(p.idx>=p.notes.length){if(loop){p.idx=0;p.pass++}else break}const n=p.notes[p.idx],t=p.t0+(p.pass*p.len+n.b-p.r0)*p.spb;if(t>hz)break;if(!muted&&t>now-.05)tone(n.m,t,n.d*p.spb*.95,.3);p.idx++}
  while(true){const t=p.t0+p.clickK*p.spb;if(t>hz)break;const k=p.clickK;if(t>=now-.02&&(k<0||metro)){if(loop||k<p.len)click(t,((k%mb)+mb)%mb===0)}p.clickK++;if(!loop&&k>p.len+mb)break}}
 function frame(){const p=play;if(!p)return;const pos=(AC.currentTime-p.t0)/p.spb;
- $('countin').textContent=$('bigCount').textContent=pos<0?Math.ceil(-pos):'';
- if(pos>=0){if(!loop&&pos>p.len+.3){stop();$('status').textContent='끝! 이제 실제 피아노로 쳐 보세요.';return}const bb=p.r0+(loop?pos%p.len:pos);mark(evAt(bb));
-  for(const m in keyEl)keyEl[m].classList.remove('on');p.notes.forEach(n=>{if(n.b<=bb&&bb<n.b+n.d*.9)lit(n.m,true)})}
+ const ci=pos<0?Math.ceil(-pos):'';if(p.ci!==ci){p.ci=ci;$('countin').textContent=$('bigCount').textContent=ci}
+ if(pos>=0){if(!loop&&pos>p.len+.3){stop();$('status').textContent='끝! 이제 실제 피아노로 쳐 보세요.';return}const bb=p.r0+(loop?pos%p.len:pos);
+  let k=p.ev??-1;if(k>=0&&events[k]&&events[k].b>bb+1e-4)k=-1;if(k<0)k=evAt(bb);else while(k+1<events.length&&events[k+1].b<=bb+1e-4)k++;
+  if(k!==p.ev){p.ev=k;mark(k);(p.litK||[]).forEach(m=>lit(m,false));p.litK=k>=0?events[k].want.flatMap((w,h)=>useHand(h)?w:[]):[];p.litK.forEach(m=>lit(m,true))}}
  p.raf=requestAnimationFrame(frame)}
 function stop(){if(play){clearInterval(play.iv);cancelAnimationFrame(play.raf);play=null}$('countin').textContent=$('bigCount').textContent='';$('playBtn').textContent='▶ 들어보기';for(const m in keyEl)keyEl[m].classList.remove('on');mark(-1)}
 
@@ -626,6 +636,6 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
   const busy=document.querySelector('#playBtn')&&document.querySelector('#playBtn').textContent.includes('멈춤');
   if(!busy)location.reload();});}
 </script>
-<!-- build 202612021316 -->
+<!-- build 20261202132806 -->
 </body>
 </html>
