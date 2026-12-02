@@ -147,6 +147,15 @@ h3{font:17px/1.2 Jua,sans-serif;margin:0 0 8px}
 .asbox{display:flex;align-items:center;gap:8px}
 .asbox input{width:130px;accent-color:#1d2340}
 .bigscroll img{display:block;width:100%;max-width:1100px;margin:0 auto 16px;border-radius:6px}
+.big.land .bigbar{position:absolute;top:calc(4px + env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));z-index:3;flex-wrap:nowrap;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 2px 10px rgba(0,0,0,.18);transition:opacity .4s}
+.big.land.dim .bigbar{opacity:.18}
+.big.land .bigtitle,.big.land #sizeSeg,.big.land #handSeg,.big.land #followBtn,.big.land .loopbox,.big.land #metroBtn,.big.land .tempo>span,.big.land #bpm,.big.land #pctSeg,.big.land .asbox>span,.big.land #asSpd,.big.land #asTxt{display:none!important}
+.big.land .btn{padding:6px 10px;font-size:14px;min-height:34px}
+.big.land .transport{gap:6px;flex-wrap:nowrap}
+.big.land .tempo{gap:4px}
+.big.land .bigcount{font-size:14px}
+.big.land .bigscroll{padding:4px max(8px,env(safe-area-inset-right,0px)) 30vh max(8px,env(safe-area-inset-left,0px))}
+.big.land .bigscroll img{max-width:none;margin-bottom:8px}
 details summary{cursor:pointer;color:var(--soft);font-size:14px}
 @media(max-width:600px){.hstat{gap:12px}.hstat b{font-size:18px}.tempo input{width:90px}.transport{position:static}}
 </style>
@@ -408,14 +417,14 @@ function noteOff(m){lit(m,false)}
 /* ---------- score ---------- */
 let MS=[0],piece=null,vis=null,tracks=[[],[]],events=[],mb=4,total=0,nMeas=1,hand='both';
 function curAbc(){return piece.abc||''}
-let bigOn=false,bigZ=1.3,muted=false;
+let bigOn=false,bigZ=1.3,muted=false,landOn=false,landAuto=false;
 function render(){stop();const tid=bigOn?'bigSheet':'sheet',box=$(tid);$(bigOn?'sheet':'bigSheet').innerHTML='';$('photos').innerHTML='';
  if(piece.photos&&piece.photos.length)$('photos').innerHTML=piece.photos.map((p,i)=>`<figure><img src="${esc(u(p))}" alt="${esc(piece.title)} 악보 ${i+1}쪽"></figure>`).join('');
  const has=!!(curAbc().trim()||piece.mei);$('asBox').hidden=true;asStop();$('sheetBox').hidden=!has;$('transport').hidden=!has;
  if(!has){if(bigOn)$('bigSheet').innerHTML=$('photos').innerHTML;$('asBox').hidden=!bigOn;$('status').textContent='사진 악보예요. 실제 피아노로 치면서 시간·횟수·녹음을 기록해 보세요.';return}
  if(piece.mei){renderMei(tid,box);return}
  if(!window.ABCJS){box.innerHTML='<p style="padding:16px">악보 프로그램을 불러오지 못했어요. 새로고침해 주세요.</p>';return}
- const sc=bigOn?bigZ*(innerWidth<600?.75:1):(box.clientWidth<520?.8:1),w=Math.max(260,(bigOn?$('bigScroll').clientWidth-40:box.clientWidth-20)/sc);
+ const sc=bigOn?(landOn?.72:bigZ*(innerWidth<600?.75:1)):(box.clientWidth<520?.8:1),w=Math.max(260,(bigOn?$('bigScroll').clientWidth-(landOn?20:40):box.clientWidth-20)/sc);
  try{vis=ABCJS.renderAbc(tid,curAbc(),{add_classes:true,staffwidth:w,scale:sc,wrap:{minSpacing:1.6,maxSpacing:2.6,preferredMeasuresPerLine:w<480?2:4},paddingtop:4,paddingbottom:4,paddingleft:4,paddingright:4})[0];
   const a=vis.setUpAudio();tracks=a.tracks.map(tr=>tr.filter(e=>e.cmd==='note').map(e=>({m:e.pitch,b:e.start*4,d:e.duration*4})));
   const mt=vis.getMeterFraction?vis.getMeterFraction():{num:4,den:4};mb=mt.num*4/mt.den;
@@ -432,7 +441,7 @@ async function renderMei(tid,box){const tok=++renderTok,pc=piece;box.removeAttri
  try{const tk=await loadVrv();let mei=meiCache[pc.id];if(!mei){const r=await fetch(pc.mei);if(!r.ok)throw new Error('fetch');mei=meiCache[pc.id]=await r.text()}
   if(tok!==renderTok)return;
   let st=staffCache[pc.id];if(!st){st={};const d=new DOMParser().parseFromString(mei,'application/xml');for(const sf of d.getElementsByTagName('staff')){const n=+sf.getAttribute('n');for(const nt of sf.getElementsByTagName('note'))st[nt.getAttribute('xml:id')]=n}staffCache[pc.id]=st}
-  const W=(bigOn?$('bigScroll').clientWidth-40:$('sheetBox').clientWidth-24),sc=bigOn?Math.round(34*bigZ):(W<520?28:36);
+  const W=(bigOn?$('bigScroll').clientWidth-(landOn?20:40):$('sheetBox').clientWidth-24),sc=bigOn?(landOn?24:Math.round(34*bigZ)):(W<520?28:36);
   tk.setOptions({pageWidth:Math.max(500,Math.floor(W*100/sc)),adjustPageHeight:true,breaks:'auto',scale:sc,footer:'none',header:'none',pageMarginLeft:30,pageMarginRight:30,pageMarginTop:30,pageMarginBottom:30,spacingSystem:12});
   tk.loadData(mei);const n=tk.getPageCount();let html='';for(let i=1;i<=n;i++)html+=tk.renderToSVG(i);
   if(tok!==renderTok)return;box.innerHTML='<div class="vrv">'+html+'</div>';
@@ -609,9 +618,16 @@ $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').classList.toggle('on',muted)
 const tHome=$('transport').parentNode,tNext=$('sheetBox');
 function openBig(){if(!piece.abc&&!piece.mei&&!(piece.photos||[]).length)return;bigOn=true;$('big').hidden=false;$('bigTitle').textContent=piece.title;$('tSlot').replaceWith($('transport'));$('transport').id='transport';document.body.style.overflow='hidden';
  try{$('big').requestFullscreen&&$('big').requestFullscreen().catch(()=>{})}catch(e){}render();$('bigScroll').scrollTop=0;tipSay('큰 화면에서 ‘들어보기’를 누르면 악보가 저절로 넘어가요. 소리를 끄면 악보만 흘러가요.')}
-function closeBig(){bigOn=false;asStop();stop();follow.stop();const t=$('transport');t.insertAdjacentHTML('beforebegin','<span id="tSlot"></span>');tHome.insertBefore(t,tNext);$('big').hidden=true;document.body.style.overflow='';
+function closeBig(){bigOn=false;if(landOn){landOn=false;landAuto=false;$('big').classList.remove('land','dim')}asStop();stop();follow.stop();const t=$('transport');t.insertAdjacentHTML('beforebegin','<span id="tSlot"></span>');tHome.insertBefore(t,tNext);$('big').hidden=true;document.body.style.overflow='';
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}render()}
 $('bigBtn').onclick=openBig;
+const LMQ=matchMedia('(orientation: landscape) and (max-height: 560px)');let dimT=0;
+function wake(){if(!landOn)return;$('big').classList.remove('dim');clearTimeout(dimT);dimT=setTimeout(()=>$('big').classList.add('dim'),3000)}
+function landSync(){const want=LMQ.matches;if(want===landOn)return;
+ if(want){if(!piece||$('bigBtn').hidden||!$('sheetBox').offsetParent&&!bigOn)return;landOn=true;$('big').classList.add('land');if(!bigOn){landAuto=true;openBig()}else render();wake()}
+ else{landOn=false;$('big').classList.remove('land','dim');clearTimeout(dimT);if(landAuto){landAuto=false;closeBig()}else if(bigOn)render()}}
+(LMQ.addEventListener?LMQ.addEventListener('change',landSync):LMQ.addListener(landSync));setTimeout(landSync,0);
+['pointerdown','scroll'].forEach(t=>$('bigScroll').addEventListener(t,wake,{passive:true}));$('big').addEventListener('pointerdown',wake,{passive:true});
 let asRaf=0,asLast=0,asAcc=0;
 function asStop(){cancelAnimationFrame(asRaf);asRaf=0;const b=$('asBtn');if(b)b.textContent='▶ 자동으로 흘러가기'}
 function asTick(t){const sc=$('bigScroll');const dt=Math.min(.1,(t-asLast)/1000);asLast=t;asAcc+=(+$('asSpd').value)*6*dt;const step=Math.floor(asAcc);if(step){sc.scrollTop+=step;asAcc-=step}
@@ -636,6 +652,6 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
   const busy=document.querySelector('#playBtn')&&document.querySelector('#playBtn').textContent.includes('멈춤');
   if(!busy)location.reload();});}
 </script>
-<!-- build 20261202132806 -->
+<!-- build 20261202134634 -->
 </body>
 </html>
