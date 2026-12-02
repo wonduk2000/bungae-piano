@@ -1,7 +1,7 @@
 // 번개냥 피아노 서비스 워커 - 배포할 때마다 VERSION이 바뀌어 새 버전이 바로 설치돼요.
-const VERSION='bnp-202612021227';
+const VERSION='bnp-202612021316';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
-const CDN=['https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js'];
+const CDN=['https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js','https://cdn.jsdelivr.net/npm/verovio@4.3.1/dist/verovio-toolkit-wasm.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.all(CDN.map(u=>fetch(u,{mode:'cors'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{}))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION&&x!=='bnp-runtime').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);

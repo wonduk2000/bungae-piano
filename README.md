@@ -8,10 +8,18 @@
 - 디지털 피아노(USB MIDI) 따라치기
 - 도우미 번개냥의 연습 팁
 
-내장 악보는 저작권이 끝난 곡(민요, 클래식)만 넣었어요. 직접 올린 악보 사진·녹음·연습 기록은 이 기기 안에만 저장돼요.
+내장 악보는 저작권이 끝난 곡(민요, 클래식)만 넣었고, 모든 악보는 곡 전체가 나와요. 직접 올린 악보 사진·녹음·연습 기록은 이 기기 안에만 저장돼요.
 
 ## 휴대폰에 앱으로 설치
 - 안드로이드(크롬): 주소를 열고 메뉴 → "홈 화면에 추가" 또는 "앱 설치"
 - 아이폰(사파리): 공유 버튼 → "홈 화면에 추가"
 
 새 버전을 올리면 앱을 열 때 자동으로 최신 버전으로 바뀌어요.
+
+## 전곡 악보 출처
+`scores/` 폴더의 쇼팽·베토벤·모차르트·조플린 악보는 Craig Stuart Sapp의 디지털 에디션
+([chopin-preludes](https://github.com/craigsapp/chopin-preludes), [chopin-mazurkas](https://github.com/craigsapp/chopin-mazurkas),
+[beethoven-piano-sonatas](https://github.com/craigsapp/beethoven-piano-sonatas), [mozart-piano-sonatas](https://github.com/craigsapp/mozart-piano-sonatas),
+[joplin](https://github.com/craigsapp/joplin))을 MEI로 바꾼 것이며, 원본과 같은
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 라이선스를 따라요. 비상업적 가족 연습용이에요.
+악보는 [Verovio](https://www.verovio.org)로 그려요.

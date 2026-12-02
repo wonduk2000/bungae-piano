@@ -1,0 +1,2046 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://music-encoding.org/schema/5.0/mei-all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://music-encoding.org/schema/5.0/mei-all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+   <meiHead>
+      <fileDesc>
+         <titleStmt>
+            <title>Mazurka in G Minor, Op. 67, No. 2, Cantabile</title>
+         </titleStmt>
+         <pubStmt>
+            <unpub>This MEI file was created by Verovio's Humdrum converter. When published, this unpub element should be removed, and the enclosing pubStmt element should be properly filled out.</unpub>
+         </pubStmt>
+         <sourceDesc>
+            <source type="digital">
+               <bibl xml:id="source0_digital">
+                  <title>Mazurka in G Minor, Op. 67, No. 2, Cantabile</title>
+                  <composer>
+                     <persName>Chopin, Frederic</persName>
+                  </composer>
+                  <respStmt>
+                     <resp>encoder</resp>
+                     <persName analog="humdrum:ENC">Craig Stuart Sapp</persName>
+                  </respStmt>
+                  <edition type="version" analog="humdrum:EEV">2017/01/02/</edition>
+                  <imprint>
+                     <date type="encodingDate" analog="humdrum:END" isodate="2005-02-21">2005/02/21/</date>
+                  </imprint>
+                  <relatedItem rel="otherFormat" target="#source1_printed" />
+               </bibl>
+            </source>
+            <source type="printed">
+               <bibl xml:id="source1_printed">
+                  <title>Mazurka in G Minor, Op. 67, No. 2, Cantabile</title>
+                  <composer>
+                     <persName>Chopin, Frederic</persName>
+                  </composer>
+                  <imprint>
+                     <date type="datePublished" analog="humdrum:PDT" isodate="1855">1855///</date>
+                     <geogName role="locationPublished" analog="humdrum:PPP">Berlin and Paris</geogName>
+                  </imprint>
+                  <relatedItem rel="otherFormat" target="#source0_digital" />
+               </bibl>
+            </source>
+            <source type="unpub">
+               <bibl>
+                  <identifier analog="humdrum:SMS">Mikuli edition, G. Schirmer (1894-1898)</identifier>
+                  <title analog="humdrum:SMS">Mikuli edition, G. Schirmer (1894-1898)</title>
+               </bibl>
+            </source>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <appInfo>
+            <application isodate="2026-12-02T13:11:45" version="4.3.1-3b8cc17">
+               <name>Verovio</name>
+               <p>Transcoded from Humdrum</p>
+            </application>
+         </appInfo>
+      </encodingDesc>
+      <workList>
+         <work xml:id="work0_encoded" type="encoded">
+            <identifier analog="humdrum:OPS">Op. 67</identifier>
+            <title type="uniform">
+               <titlePart type="main" analog="humdrum:OTL">Mazurka in G Minor, Op. 67, No. 2</titlePart>
+               <titlePart type="movementName" analog="humdrum:OMD">Cantabile</titlePart>
+               <titlePart type="number" analog="humdrum:ONM">No. 2</titlePart>
+               <titlePart type="opusNumber" analog="humdrum:OPS">Op. 67</titlePart>
+            </title>
+            <composer>
+               <persName analog="humdrum:COM" auth.uri="#mads0">Chopin, Frederic</persName>
+            </composer>
+            <creation>
+               <date analog="humdrum:ODT">~1835///</date>
+               <dedicatee analog="humdrum:ODE">MMe Hoffman</dedicatee>
+            </creation>
+            <extMeta>
+               <madsCollection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/mads/v2 https://www.loc.gov/standards/mads/mads-2-1.xsd" xmlns="http://www.loc.gov/mads/v2">
+                  <mads ID="mads0">
+                     <authority>
+                        <name>
+                           <namePart>Chopin, Frederic</namePart>
+                        </name>
+                     </authority>
+                     <personInfo>
+                        <birthDate encoding="edtf">1810</birthDate>
+                        <deathDate encoding="edtf">1849</deathDate>
+                     </personInfo>
+                  </mads>
+               </madsCollection>
+            </extMeta>
+         </work>
+      </workList>
+      <extMeta>
+         <frames xmlns="http://www.humdrum.org/ns/humxml">
+            <metaFrame n="0" token="!!!COM: Chopin, Frederic" xml:id="L1">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>COM</referenceKey>
+                  <referenceValue>Chopin, Frederic</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="1" token="!!!CDT: 1810///-1849///" xml:id="L2">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>CDT</referenceKey>
+                  <referenceValue>1810///-1849///</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="2" token="!!!OTL: Mazurka in G Minor, Op. 67, No. 2" xml:id="L3">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>OTL</referenceKey>
+                  <referenceValue>Mazurka in G Minor, Op. 67, No. 2</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="3" token="!!!OPS: Op. 67" xml:id="L4">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>OPS</referenceKey>
+                  <referenceValue>Op. 67</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="4" token="!!!ONM: No. 2" xml:id="L5">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>ONM</referenceKey>
+                  <referenceValue>No. 2</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="5" token="!!!OMD: Cantabile" xml:id="L6">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>OMD</referenceKey>
+                  <referenceValue>Cantabile</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="6" token="!!!ODT: ~1835///" xml:id="L7">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>ODT</referenceKey>
+                  <referenceValue>~1835///</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="7" token="!!!PDT: 1855///" xml:id="L8">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>PDT</referenceKey>
+                  <referenceValue>1855///</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="8" token="!!!ODE: MMe Hoffman" xml:id="L9">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>ODE</referenceKey>
+                  <referenceValue>MMe Hoffman</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="9" token="!!!PPP: Berlin and Paris" xml:id="L10">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>PPP</referenceKey>
+                  <referenceValue>Berlin and Paris</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="10" token="!!!AIN: piano" xml:id="L11">
+               <frameInfo>
+                  <startTime float="0" />
+                  <frameType>reference</frameType>
+                  <referenceKey>AIN</referenceKey>
+                  <referenceValue>piano</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="443" token="!!!SMS: Mikuli edition, G. Schirmer (1894-1898)" xml:id="L444">
+               <frameInfo>
+                  <startTime float="169" />
+                  <frameType>reference</frameType>
+                  <referenceKey>SMS</referenceKey>
+                  <referenceValue>Mikuli edition, G. Schirmer (1894-1898)</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="444" token="!!!ENC: Craig Stuart Sapp" xml:id="L445">
+               <frameInfo>
+                  <startTime float="169" />
+                  <frameType>reference</frameType>
+                  <referenceKey>ENC</referenceKey>
+                  <referenceValue>Craig Stuart Sapp</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="445" token="!!!END: 2005/02/21/" xml:id="L446">
+               <frameInfo>
+                  <startTime float="169" />
+                  <frameType>reference</frameType>
+                  <referenceKey>END</referenceKey>
+                  <referenceValue>2005/02/21/</referenceValue>
+               </frameInfo>
+            </metaFrame>
+            <metaFrame n="446" token="!!!EEV: 2017/01/02/" xml:id="L447">
+               <frameInfo>
+                  <startTime float="169" />
+                  <frameType>reference</frameType>
+                  <referenceKey>EEV</referenceKey>
+                  <referenceValue>2017/01/02/</referenceValue>
+               </frameInfo>
+            </metaFrame>
+         </frames>
+      </extMeta>
+   </meiHead>
+   <music decls="#work0_encoded">
+      <body>
+         <mdiv xml:id="m1awenjx">
+            <score xml:id="s1mg5t3n">
+               <scoreDef xml:id="sd1l5e5" midi.bpm="144.000000" tempo.dist="3.0000vu">
+                  <pgHead xml:id="pche3cn" func="first">
+                     <rend xml:id="r10722ke" halign="center" valign="middle">
+                        <rend xml:id="r1353l5u" fontsize="large">Mazurka in G Minor, Op. 67, No. 2</rend>
+                        <lb xml:id="l1p0c0q7" /> 
+<lb xml:id="lqigf95" /> </rend>
+                     <rend xml:id="rdjwj9p" halign="right" valign="bottom" fontsize="small">Frederic Chopin</rend>
+                     <rend xml:id="r15o9et4" halign="right" valign="bottom" fontsize="small">1810–49</rend>
+                  </pgHead>
+                  <staffGrp xml:id="s1iu1tip" bar.thru="true" symbol="brace">
+                     <label xml:id="ld2rqwu">Piano</label>
+                     <staffDef xml:id="staffdef-L12F2" n="1" lines="5">
+                        <clef xml:id="clef-L18F2" shape="G" line="2" />
+                        <keySig xml:id="keysig-L19F2" mode="minor" sig="2f" pname="g" />
+                        <meterSig xml:id="metersig-L21F2" count="3" unit="4" />
+                        <instrDef xml:id="i11c41oe" midi.instrnum="0" midi.instrname="Acoustic_Grand_Piano" />
+                     </staffDef>
+                     <staffDef xml:id="staffdef-L12F1" n="2" lines="5">
+                        <clef xml:id="clef-L18F1" shape="F" line="4" />
+                        <keySig xml:id="keysig-L19F1" mode="minor" sig="2f" pname="g" />
+                        <meterSig xml:id="metersig-L21F1" count="3" unit="4" />
+                        <instrDef xml:id="i1na9rq" midi.instrnum="0" midi.instrname="Acoustic_Grand_Piano" />
+                     </staffDef>
+                  </staffGrp>
+               </scoreDef>
+               <section xml:id="section-L12F1">
+                  <choice xml:id="clrp6tg">
+                     <orig xml:id="o1upnhzg">
+                        <expansion plist="#label-A #label-B #label-B #label-C" xml:id="expansion-L15F1" />
+                     </orig>
+                     <reg xml:id="r1hvkzdd" type="norep">
+                        <expansion plist="#label-A #label-B #label-C" xml:id="expansion-L16F1" type="norep" />
+                     </reg>
+                  </choice>
+                  <section xml:id="label-A">
+                     <measure xml:id="measure-L1">
+                        <staff xml:id="staff-L12F2" n="1">
+                           <layer xml:id="layer-L1F2N1" n="1">
+                              <note xml:id="note-L24F2" dur="4" oct="4" pname="d" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L12F1" n="2">
+                           <layer xml:id="layer-L1F1N1" n="1">
+                              <rest xml:id="rest-L24F1" dur="4" />
+                           </layer>
+                        </staff>
+                        <tempo xml:id="tempo-L6F1" staff="1" tstamp="1.000000">Cantabile</tempo>
+                        <slur xml:id="slur-L24F2-L27F2" type="placed" staff="1" startid="#note-L24F2" endid="#note-L27F2" curvedir="above" />
+                     </measure>
+                     <measure xml:id="measure-L25" n="1">
+                        <staff xml:id="staff-L25F2N1" n="1">
+                           <layer xml:id="layer-L25F2N1" n="1">
+                              <beam xml:id="beam-L27F2-L28F2">
+                                 <note xml:id="note-L27F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L28F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L29F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L30F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L25F1N1" n="2">
+                           <layer xml:id="layer-L25F1N1" n="1">
+                              <note xml:id="note-L27F1" dur="4" oct="2" pname="d" accid.ges="n" />
+                              <chord xml:id="chord-L29F1" dur="4">
+                                 <note xml:id="note-L29F1S1" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L29F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L29F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L30F1" dur="4">
+                                 <note xml:id="note-L30F1S1" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L30F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L30F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L27F3" place="between" staff="1 2" tstamp="1.000000">p</dynam>
+                        <pedal xml:id="pedal-L26F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L31F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L32" n="2">
+                        <staff xml:id="staff-L32F2N1" n="1">
+                           <layer xml:id="layer-L32F2N1" n="1">
+                              <note xml:id="note-L34F2" dots="1" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L36F2-L39F2">
+                                 <note xml:id="note-L36F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L38F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L39F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L32F1N1" n="2">
+                           <layer xml:id="layer-L32F1N1" n="1">
+                              <note xml:id="note-L34F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L35F1" dur="4">
+                                 <note xml:id="note-L35F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L35F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L35F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L38F1" dur="4">
+                                 <note xml:id="note-L38F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L38F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L38F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L35F3" staff="1 2" tstamp="2.000000" tstamp2="0m+3.5000" form="cres" place="between" />
+                        <pedal xml:id="pedal-L33F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L37F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <slur xml:id="slur-L36F2-L42F2" staff="1" startid="#note-L36F2" endid="#note-L42F2" />
+                     </measure>
+                     <measure xml:id="measure-L40" n="3">
+                        <staff xml:id="staff-L40F2N1" n="1">
+                           <layer xml:id="layer-L40F2N1" n="1">
+                              <beam xml:id="beam-L42F2-L44F2">
+                                 <note xml:id="note-L42F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L43F2" type="placed" dur="8" oct="5" pname="a" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L44F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L45F2" dur="4" oct="5" pname="f" accid.ges="n" />
+                              <note xml:id="note-L46F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L40F1N1" n="2">
+                           <layer xml:id="layer-L40F1N1" n="1">
+                              <note xml:id="note-L42F1" dur="4" oct="2" pname="a" accid.ges="n" />
+                              <chord xml:id="chord-L45F1" dur="4">
+                                 <note xml:id="note-L45F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L45F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L45F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L46F1" dur="4">
+                                 <note xml:id="note-L46F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L46F1S2" oct="3" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L46F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L43F2-L44F2" staff="1" startid="#note-L43F2" endid="#note-L44F2" />
+                        <pedal xml:id="pedal-L41F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L47F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L48" n="4">
+                        <staff xml:id="staff-L48F2N1" n="1">
+                           <layer xml:id="layer-L48F2N1" n="1">
+                              <note xml:id="note-L50F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <rest xml:id="rest-L51F2" dur="4" />
+                              <beam xml:id="beam-L52F2-L53F2">
+                                 <note xml:id="note-L52F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L53F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L48F1N1" n="2">
+                           <layer xml:id="layer-L48F1N1" n="1">
+                              <note xml:id="note-L50F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <chord xml:id="chord-L51F1" dur="4">
+                                 <note xml:id="note-L51F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L51F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L51F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L52F1" dur="4">
+                                 <note xml:id="note-L52F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L52F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L52F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L49F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L54F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L55" n="5">
+                        <staff xml:id="staff-L55F2N1" n="1">
+                           <layer xml:id="layer-L55F2N1" n="1">
+                              <beam xml:id="beam-L56F2-L58F2">
+                                 <note xml:id="note-L56F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L57F2" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L58F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L60F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L61F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L55F1N1" n="2">
+                           <layer xml:id="layer-L55F1N1" n="1">
+                              <rest xml:id="rest-L56F1" dur="4" />
+                              <chord xml:id="chord-L60F1" dur="4">
+                                 <note xml:id="note-L60F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L60F1S2" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L60F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L61F1" dur="4">
+                                 <note xml:id="note-L61F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L61F1S2" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L61F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L57F2-L58F2" staff="1" startid="#note-L57F2" endid="#note-L58F2" />
+                        <pedal xml:id="pedal-L59F1" staff="2" tstamp="2.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L62F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L63" n="6">
+                        <staff xml:id="staff-L63F2N1" n="1">
+                           <layer xml:id="layer-L63F2N1" n="1">
+                              <note xml:id="note-L65F2" type="placed" dur="8" oct="5" pname="c" grace="unacc" stem.dir="up" accid.ges="n" />
+                              <beam xml:id="beam-L66F2-L67F2">
+                                 <note xml:id="note-L66F2" dur="8" oct="4" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L67F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L68F2" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L70F2" dur="4">
+                                 <note xml:id="note-L70F2S1" oct="4" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L70F2S2" oct="5" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L63F1N1" n="2">
+                           <layer xml:id="layer-L63F1N1" n="1">
+                              <note xml:id="note-L66F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L68F1" dur="4">
+                                 <note xml:id="note-L68F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L68F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L70F1" dur="4">
+                                 <note xml:id="note-L70F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L70F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L65F2-L66F2" staff="1" startid="#note-L65F2" endid="#note-L66F2" />
+                        <slur xml:id="slur-L66F2-L67F2" staff="1" startid="#note-L66F2" endid="#note-L67F2" />
+                        <dynam xml:id="dynam-L70F3" place="between" staff="1 2" tstamp="3.000000">sf</dynam>
+                        <pedal xml:id="pedal-L64F1" staff="2" startid="#note-L65F2" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L69F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <tie xml:id="tie-L70F2-L73F3" startid="#note-L70F2S1" endid="#note-L73F3" />
+                        <tie xml:id="tie-L70F1S1-L73F1S1" startid="#note-L70F1S1" endid="#note-L73F1S1" />
+                        <tie xml:id="tie-L70F1S2-L73F1S2" startid="#note-L70F1S2" endid="#note-L73F1S2" />
+                     </measure>
+                     <measure xml:id="measure-L71" n="7">
+                        <staff xml:id="staff-L71F2N1" n="1">
+                           <layer xml:id="layer-L71F2N1" n="1">
+                              <beam xml:id="beam-L73F2-L74F2">
+                                 <note xml:id="note-L73F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L74F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L75F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L76F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L71F3N2" n="2">
+                              <note xml:id="note-L73F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                              <note xml:id="note-L75F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L76F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L71F1N1" n="2">
+                           <layer xml:id="layer-L71F1N1" n="1">
+                              <chord xml:id="chord-L73F1" dur="4">
+                                 <note xml:id="note-L73F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L73F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L75F1" dur="4">
+                                 <note xml:id="note-L75F1S1" oct="2" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L75F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L76F1" dur="4">
+                                 <note xml:id="note-L76F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L76F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L76F4" place="between" staff="1 2" tstamp="3.000000">sf</dynam>
+                        <tie xml:id="tie-L76F3-L78F3" startid="#note-L76F3" endid="#note-L78F3" />
+                        <tie xml:id="tie-L76F1S1-L78F1S1" startid="#note-L76F1S1" endid="#note-L78F1S1" />
+                        <tie xml:id="tie-L76F1S2-L78F1S2" startid="#note-L76F1S2" endid="#note-L78F1S2" />
+                     </measure>
+                     <measure xml:id="measure-L77" n="8">
+                        <staff xml:id="staff-L77F2N1" n="1">
+                           <layer xml:id="layer-L77F2N1" n="1">
+                              <beam xml:id="beam-L78F2-L79F2">
+                                 <note xml:id="note-L78F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L79F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L80F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L81F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L77F3N2" n="2">
+                              <note xml:id="note-L78F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                              <note xml:id="note-L80F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L81F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L77F1N1" n="2">
+                           <layer xml:id="layer-L77F1N1" n="1">
+                              <chord xml:id="chord-L78F1" dur="4">
+                                 <note xml:id="note-L78F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L78F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L80F1" dur="4">
+                                 <note xml:id="note-L80F1S1" oct="2" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L80F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L81F1" dur="4">
+                                 <note xml:id="note-L81F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L81F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L81F4" place="between" staff="1 2" tstamp="3.000000">f</dynam>
+                     </measure>
+                     <measure xml:id="measure-L82" n="9">
+                        <staff xml:id="staff-L82F2N1" n="1">
+                           <layer xml:id="layer-L82F2N1" n="1">
+                              <beam xml:id="beam-L84F2-L85F2">
+                                 <note xml:id="note-L84F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L85F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L86F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L87F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L82F3N2" n="2">
+                              <note xml:id="note-L84F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <space xml:id="space-L86F3" dur="2" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L82F1N1" n="2">
+                           <layer xml:id="layer-L82F1N1" n="1">
+                              <note xml:id="note-L84F1" dur="4" oct="2" pname="f" accid="s" />
+                              <chord xml:id="chord-L86F1" dur="4">
+                                 <note xml:id="note-L86F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L86F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L87F1" dur="4">
+                                 <note xml:id="note-L87F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L87F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L83F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L89F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L90" n="10">
+                        <staff xml:id="staff-L90F2N1" n="1">
+                           <layer xml:id="layer-L90F2N1" n="1">
+                              <note xml:id="note-L92F2" dots="1" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L94F2-L97F2">
+                                 <note xml:id="note-L94F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L96F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L97F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L90F1N1" n="2">
+                           <layer xml:id="layer-L90F1N1" n="1">
+                              <note xml:id="note-L92F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L93F1" dur="4">
+                                 <note xml:id="note-L93F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L93F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L93F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L96F1" dur="4">
+                                 <note xml:id="note-L96F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L96F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L96F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L94F3" staff="1 2" tstamp="2.500000" tstamp2="0m+3.5000" form="cres" place="between" />
+                        <pedal xml:id="pedal-L91F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L95F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <slur xml:id="slur-L94F2-L100F2" staff="1" startid="#note-L94F2" endid="#note-L100F2" />
+                     </measure>
+                     <measure xml:id="measure-L98" n="11">
+                        <staff xml:id="staff-L98F2N1" n="1">
+                           <layer xml:id="layer-L98F2N1" n="1">
+                              <beam xml:id="beam-L100F2-L102F2">
+                                 <note xml:id="note-L100F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L101F2" type="placed" dur="8" oct="5" pname="a" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L102F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L103F2" dur="4" oct="5" pname="f" accid.ges="n" />
+                              <note xml:id="note-L104F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L98F1N1" n="2">
+                           <layer xml:id="layer-L98F1N1" n="1">
+                              <note xml:id="note-L100F1" dur="4" oct="2" pname="a" accid.ges="n" />
+                              <chord xml:id="chord-L103F1" dur="4">
+                                 <note xml:id="note-L103F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L103F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L103F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L104F1" dur="4">
+                                 <note xml:id="note-L104F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L104F1S2" oct="3" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L104F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L101F2-L102F2" staff="1" startid="#note-L101F2" endid="#note-L102F2" />
+                        <pedal xml:id="pedal-L99F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L105F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L106" n="12">
+                        <staff xml:id="staff-L106F2N1" n="1">
+                           <layer xml:id="layer-L106F2N1" n="1">
+                              <note xml:id="note-L108F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <rest xml:id="rest-L109F2" dur="4" />
+                              <beam xml:id="beam-L110F2-L111F2">
+                                 <note xml:id="note-L110F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L111F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L106F1N1" n="2">
+                           <layer xml:id="layer-L106F1N1" n="1">
+                              <note xml:id="note-L108F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <chord xml:id="chord-L109F1" dur="4">
+                                 <note xml:id="note-L109F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L109F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L109F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L110F1" dur="4">
+                                 <note xml:id="note-L110F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L110F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L110F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L107F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L112F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L113" n="13">
+                        <staff xml:id="staff-L113F2N1" n="1">
+                           <layer xml:id="layer-L113F2N1" n="1">
+                              <beam xml:id="beam-L114F2-L116F2">
+                                 <note xml:id="note-L114F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L115F2" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L116F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L118F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L119F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L113F1N1" n="2">
+                           <layer xml:id="layer-L113F1N1" n="1">
+                              <rest xml:id="rest-L114F1" dur="4" />
+                              <chord xml:id="chord-L118F1" dur="4">
+                                 <note xml:id="note-L118F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L118F1S2" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L118F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L119F1" dur="4">
+                                 <note xml:id="note-L119F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L119F1S2" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L119F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L115F2-L116F2" staff="1" startid="#note-L115F2" endid="#note-L116F2" />
+                        <slur xml:id="slur-L114F2-L119F2" staff="1" startid="#note-L114F2" endid="#note-L119F2" />
+                        <pedal xml:id="pedal-L117F1" staff="2" tstamp="2.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L120F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L121" n="14">
+                        <staff xml:id="staff-L121F2N1" n="1">
+                           <layer xml:id="layer-L121F2N1" n="1">
+                              <note xml:id="note-L123F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L124F2-L128F2">
+                                 <note xml:id="note-L124F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L125F2" dur="8" oct="5" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L127F2" dur="8" oct="5" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L128F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L121F1N1" n="2">
+                           <layer xml:id="layer-L121F1N1" n="1">
+                              <note xml:id="note-L123F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L124F1" dur="4">
+                                 <note xml:id="note-L124F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L124F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L124F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L127F1" dur="4">
+                                 <note xml:id="note-L127F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L127F1S2" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L127F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L127F3" place="between" staff="1 2" tstamp="3.000000">f</dynam>
+                        <slur xml:id="slur-L124F2-L128F2" staff="1" startid="#note-L124F2" endid="#note-L128F2" />
+                        <pedal xml:id="pedal-L122F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L126F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <arpeg xml:id="arpeg-L127F1" plist="#chord-L127F1" />
+                     </measure>
+                     <measure xml:id="measure-L129" n="15">
+                        <staff xml:id="staff-L129F2N1" n="1">
+                           <layer xml:id="layer-L129F2N1" n="1">
+                              <beam xml:id="beam-L131F3-L137F3">
+                                 <note xml:id="note-L131F3" dur="8" oct="5" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L132F3" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L133F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L134F3" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L135F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L136F3" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L137F3" dur="8" oct="5" pname="c" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L129F1N1" n="2">
+                           <layer xml:id="layer-L129F1N1" n="1">
+                              <rest xml:id="rest-L131F1" dur="4" />
+                              <chord xml:id="chord-L133F1" dur="4">
+                                 <note xml:id="note-L133F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L133F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L136F1" dur="4">
+                                 <note xml:id="note-L136F1S1" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L136F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                           <layer xml:id="layer-L129F2N2" n="2">
+                              <note xml:id="note-L131F2" dots="1" dur="2" oct="3" pname="d" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L132F4" staff="1 2" tstamp="1.500000" tstamp2="0m+3.5000" form="dim" place="between" vgrp="100" />
+                        <slur xml:id="slur-L134F3-L135F3" staff="1" startid="#note-L134F3" endid="#note-L135F3" />
+                        <slur xml:id="slur-L131F3-L137F3" staff="1" startid="#note-L131F3" endid="#note-L137F3" />
+                     </measure>
+                     <measure xml:id="measure-L139" n="16">
+                        <staff xml:id="staff-L139F2N1" n="1">
+                           <layer xml:id="layer-L139F2N1" n="1">
+                              <beam xml:id="beam-L141F2-L142F2">
+                                 <note xml:id="note-L141F2" dur="8" oct="4" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L142F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L143F2" dur="2" oct="4" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L139F1N1" n="2">
+                           <layer xml:id="layer-L139F1N1" n="1">
+                              <note xml:id="note-L141F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L143F1" dur="4">
+                                 <note xml:id="note-L143F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L143F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L144F1" dur="4">
+                                 <note xml:id="note-L144F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L144F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L141F2-L143F2" staff="1" startid="#note-L141F2" endid="#note-L143F2" />
+                        <pedal xml:id="pedal-L140F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L145F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                  </section>
+                  <section xml:id="label-B">
+                     <measure xml:id="measure-L146" left="rptstart" n="17">
+                        <staff xml:id="staff-L146F2N1" n="1">
+                           <layer xml:id="layer-L146F2N1" n="1">
+                              <note xml:id="note-L149F2" type="placed" dur="8" oct="5" pname="c" grace="unacc" stem.dir="up" accid.ges="n" />
+                              <note xml:id="note-L150F2" dots="1" dur="2" oct="4" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L146F1N1" n="2">
+                           <layer xml:id="layer-L146F1N1" n="1">
+                              <note xml:id="note-L150F1" dur="4" oct="2" pname="f" accid.ges="n" />
+                              <chord xml:id="chord-L151F1" dur="4">
+                                 <note xml:id="note-L151F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L151F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L151F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L152F1" dur="4">
+                                 <note xml:id="note-L152F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L152F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L152F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L149F2-L150F2" staff="1" startid="#note-L149F2" endid="#note-L150F2" />
+                        <dynam xml:id="dynam-L150F3" place="between" staff="1 2" tstamp="1.000000">sf</dynam>
+                        <pedal xml:id="pedal-L148F1" staff="2" startid="#note-L149F2" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L153F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L154" n="18">
+                        <staff xml:id="staff-L154F2N1" n="1">
+                           <layer xml:id="layer-L154F2N1" n="1">
+                              <tuplet xml:id="tuplet-L157F4-L159F4" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L157F4-L159F4">
+                                    <note xml:id="note-L157F4" dur="8" oct="4" pname="a" accid.ges="n" />
+                                    <note xml:id="note-L158F4" dur="8" oct="4" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L159F4" dur="8" oct="4" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L161F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L162F3" dur="4" oct="5" pname="d" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L154F1N1" n="2">
+                           <layer xml:id="layer-L154F1N1" n="1">
+                              <note xml:id="note-L157F1" type="placed" dur="4" oct="3" pname="f" stem.dir="down" accid.ges="n" />
+                              <note xml:id="note-L161F1" type="placed" dur="4" oct="4" pname="d" stem.dir="up" accid.ges="n" />
+                              <note xml:id="note-L162F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                           </layer>
+                           <layer xml:id="layer-L154F2N2" n="2">
+                              <tuplet xml:id="tuplet-L157F2-L159F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L157F2-L159F2">
+                                    <note xml:id="note-L157F2" type="placed" dur="8" oct="4" pname="c" stem.dir="down" accid.ges="n" />
+                                    <note xml:id="note-L158F2" type="placed" dur="8" oct="3" pname="b" stem.dir="down" accid.ges="f" />
+                                    <note xml:id="note-L159F2" type="placed" dur="8" oct="3" pname="a" stem.dir="down" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L161F2" type="placed" dur="4" oct="3" pname="b" stem.dir="down" accid.ges="f" />
+                              <space xml:id="space-L162F2" dur="4" />
+                           </layer>
+                           <layer xml:id="layer-L154F3N3" n="3">
+                              <note xml:id="note-L157F3" type="placed" dur="4" oct="4" pname="e" stem.dir="up" accid.ges="f" />
+                              <space xml:id="swfvaho" type="filler" dur="2" />
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L157F5" staff="1 2" tstamp="1.000000" tstamp2="0m+1.6667" form="dim" place="between" vgrp="100" />
+                        <slur xml:id="slur-L157F4-L159F4" staff="1" startid="#note-L157F4" endid="#note-L159F4" />
+                        <slur xml:id="slur-L157F2-L159F2" staff="2" startid="#note-L157F2" endid="#note-L159F2" />
+                     </measure>
+                     <measure xml:id="measure-L164" n="19">
+                        <staff xml:id="staff-L164F2N1" n="1">
+                           <layer xml:id="layer-L164F2N1" n="1">
+                              <note xml:id="note-L166F2" type="placed" dur="8" oct="5" pname="c" grace="unacc" stem.dir="up" accid.ges="n" />
+                              <note xml:id="note-L167F2" dots="1" dur="2" oct="4" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L164F1N1" n="2">
+                           <layer xml:id="layer-L164F1N1" n="1">
+                              <note xml:id="note-L167F1" dur="4" oct="2" pname="f" accid.ges="n" />
+                              <chord xml:id="chord-L168F1" dur="4">
+                                 <note xml:id="note-L168F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L168F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L168F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L169F1" dur="4">
+                                 <note xml:id="note-L169F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L169F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L169F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L166F2-L167F2" staff="1" startid="#note-L166F2" endid="#note-L167F2" />
+                        <pedal xml:id="pedal-L165F1" staff="2" startid="#note-L166F2" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L170F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L171" n="20">
+                        <staff xml:id="staff-L171F2N1" n="1">
+                           <layer xml:id="layer-L171F2N1" n="1">
+                              <tuplet xml:id="tuplet-L174F4-L176F4" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L174F4-L176F4">
+                                    <note xml:id="note-L174F4" dur="8" oct="4" pname="a" accid.ges="n" />
+                                    <note xml:id="note-L175F4" dur="8" oct="4" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L176F4" dur="8" oct="4" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L178F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L179F3-L180F3">
+                                 <note xml:id="note-L179F3" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L180F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L171F1N1" n="2">
+                           <layer xml:id="layer-L171F1N1" n="1">
+                              <note xml:id="note-L174F1" type="placed" dur="4" oct="3" pname="d" stem.dir="down" accid.ges="n" />
+                              <note xml:id="note-L178F1" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L179F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <clef xml:id="clef-L182F1" shape="G" line="2" />
+                           </layer>
+                           <layer xml:id="layer-L171F2N2" n="2">
+                              <tuplet xml:id="tuplet-L174F2-L176F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L174F2-L176F2">
+                                    <note xml:id="note-L174F2" type="placed" dur="8" oct="4" pname="c" stem.dir="down" accid.ges="n" />
+                                    <note xml:id="note-L175F2" type="placed" dur="8" oct="3" pname="b" stem.dir="down" accid.ges="f" />
+                                    <note xml:id="note-L176F2" type="placed" dur="8" oct="3" pname="a" stem.dir="down" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L178F2" dur="4" oct="3" pname="b" accid.ges="f" />
+                              <rest xml:id="rest-L179F2" dur="4" />
+                              <clef xml:id="clef-L182F1b" shape="G" line="2" />
+                           </layer>
+                           <layer xml:id="layer-L171F3N3" n="3">
+                              <note xml:id="note-L174F3" type="placed" dur="4" oct="4" pname="e" stem.dir="up" accid.ges="f" />
+                              <clef xml:id="clef-L182F1c" sameas="#clef-L182F1" shape="G" line="2" />
+                              <space xml:id="s1qyop2s" type="filler" dur="2" />
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L174F5" staff="1 2" tstamp="1.000000" tstamp2="0m+1.6667" form="dim" place="between" vgrp="100" />
+                        <slur xml:id="slur-L174F2-L176F2" staff="2" startid="#note-L174F2" endid="#note-L176F2" />
+                        <slur xml:id="slur-L179F3-L188F2" staff="1" startid="#note-L179F3" endid="#note-L188F2" />
+                     </measure>
+                     <measure xml:id="measure-L183" n="21">
+                        <staff xml:id="staff-L183F2N1" n="1">
+                           <layer xml:id="layer-L183F2N1" n="1">
+                              <tuplet xml:id="tuplet-L185F2-L187F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L185F2-L187F2">
+                                    <note xml:id="note-L185F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                    <note xml:id="note-L186F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L187F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L188F2" dur="4" oct="5" pname="e" accid="n" />
+                              <beam xml:id="beam-L189F2-L190F2">
+                                 <note xml:id="note-L189F2" dur="8" oct="5" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L190F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                           <layer xml:id="layer-L183F3N2" n="2">
+                              <note xml:id="note-L185F3" dur="4" oct="4" pname="b" accid="n" />
+                              <note xml:id="note-L188F3" dur="4" oct="4" pname="b" accid="f" />
+                              <note xml:id="note-L189F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L183F1N1" n="2">
+                           <layer xml:id="layer-L183F1N1" n="1">
+                              <chord xml:id="chord-L185F1" dur="4">
+                                 <note xml:id="note-L185F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L185F1S2" oct="4" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L185F1S3" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L188F1" dur="4">
+                                 <note xml:id="note-L188F1S1" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L188F1S2" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L189F1" dur="4">
+                                 <note xml:id="note-L189F1S1" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L189F1S2" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <clef xml:id="clef-L191F1" shape="F" line="4" />
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L185F4" place="between" staff="1 2" tstamp="1.000000">pp</dynam>
+                        <slur xml:id="slur-L189F2-L196F2" staff="1" startid="#note-L189F2" endid="#note-L196F2" />
+                     </measure>
+                     <measure xml:id="measure-L192" n="22">
+                        <staff xml:id="staff-L192F2N1" n="1">
+                           <layer xml:id="layer-L192F2N1" n="1">
+                              <tuplet xml:id="tuplet-L193F2-L195F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L193F2-L195F2">
+                                    <note xml:id="note-L193F2" dur="8" oct="5" pname="e">
+                                       <accid xml:id="accid-L193F2" type="caution" accid="f" func="caution" />
+                                    </note>
+                                    <note xml:id="note-L194F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                    <note xml:id="note-L195F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L196F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L197F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                           </layer>
+                           <layer xml:id="layer-L192F3N2" n="2">
+                              <note xml:id="note-L193F3" dur="4" oct="4" pname="a" accid.ges="n" />
+                              <note xml:id="note-L196F3" dur="4" oct="4" pname="a" accid="f" />
+                              <note xml:id="note-L197F3" dur="4" oct="4" pname="a" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L192F1N1" n="2">
+                           <layer xml:id="layer-L192F1N1" n="1">
+                              <chord xml:id="chord-L193F1" dur="4">
+                                 <note xml:id="note-L193F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L193F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L196F1" dur="4">
+                                 <note xml:id="note-L196F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L196F1S2" oct="4" pname="f" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L197F1" dur="4">
+                                 <note xml:id="note-L197F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L197F1S2" oct="4" pname="f" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L197F2-L202F2" staff="1" startid="#note-L197F2" endid="#note-L202F2" />
+                     </measure>
+                     <measure xml:id="measure-L198" n="23">
+                        <staff xml:id="staff-L198F2N1" n="1">
+                           <layer xml:id="layer-L198F2N1" n="1">
+                              <tuplet xml:id="tuplet-L199F2-L201F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L199F2-L201F2">
+                                    <note xml:id="note-L199F2" dur="8" oct="5" pname="d" accid="f" />
+                                    <note xml:id="note-L200F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                    <note xml:id="note-L201F2" dur="8" oct="5" pname="d" accid.ges="f" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L202F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                              <beam xml:id="beam-L203F2-L204F2">
+                                 <note xml:id="note-L203F2" dur="8" oct="4" pname="a" accid="f" />
+                                 <note xml:id="note-L204F2" dur="8" oct="4" pname="b" accid.ges="f" />
+                              </beam>
+                           </layer>
+                           <layer xml:id="layer-L198F3N2" n="2">
+                              <note xml:id="note-L199F3" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <note xml:id="note-L202F3" dur="4" oct="4" pname="g" accid="f" />
+                              <note xml:id="note-L203F3" dur="4" oct="4" pname="g" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L198F1N1" n="2">
+                           <layer xml:id="layer-L198F1N1" n="1">
+                              <chord xml:id="chord-L199F1" dur="4">
+                                 <note xml:id="note-L199F1S1" oct="3" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L199F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L202F1" dur="4">
+                                 <note xml:id="note-L202F1S1" oct="3" pname="a" accid="f" />
+                                 <note xml:id="note-L202F1S2" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L203F1" dur="4">
+                                 <note xml:id="note-L203F1S1" oct="3" pname="a" accid.ges="f" />
+                                 <note xml:id="note-L203F1S2" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L203F2-L209F2" staff="1" startid="#note-L203F2" endid="#note-L209F2" />
+                     </measure>
+                     <measure xml:id="measure-L205" n="24">
+                        <staff xml:id="staff-L205F2N1" n="1">
+                           <layer xml:id="layer-L205F2N1" n="1">
+                              <tuplet xml:id="tuplet-L206F2-L208F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L206F2-L208F2">
+                                    <note xml:id="note-L206F2" dur="8" oct="5" pname="c" accid="f" />
+                                    <note xml:id="note-L207F2" dur="8" oct="5" pname="d" accid="f" />
+                                    <note xml:id="note-L208F2" dur="8" oct="5" pname="c" accid.ges="f" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L209F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L210F2" dur="4" oct="4" pname="g" accid="f" />
+                           </layer>
+                           <layer xml:id="layer-L205F3N2" n="2">
+                              <note xml:id="note-L206F3" dur="4" oct="4" pname="f" accid.ges="n" />
+                              <note xml:id="note-L209F3" dur="4" oct="4" pname="f" accid="f" />
+                              <note xml:id="note-L210F3" dur="4" oct="4" pname="f" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L205F1N1" n="2">
+                           <layer xml:id="layer-L205F1N1" n="1">
+                              <chord xml:id="chord-L206F1" dur="4">
+                                 <note xml:id="note-L206F1S1" oct="3" pname="d" accid="f" />
+                                 <note xml:id="note-L206F1S2" oct="3" pname="a" accid="f" />
+                              </chord>
+                              <chord xml:id="chord-L209F1" dur="4">
+                                 <note xml:id="note-L209F1S1" oct="3" pname="g" accid="f" />
+                                 <note xml:id="note-L209F1S2" oct="4" pname="d" accid="f" />
+                              </chord>
+                              <chord xml:id="chord-L210F1" dur="4">
+                                 <note xml:id="note-L210F1S1" oct="3" pname="g" accid.ges="f" />
+                                 <note xml:id="note-L210F1S2" oct="4" pname="d" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L212" n="25">
+                        <staff xml:id="staff-L212F2N1" n="1">
+                           <layer xml:id="layer-L212F2N1" n="1">
+                              <chord xml:id="chord-L213F2" type="placed" dur="8" grace="unacc" stem.dir="up">
+                                 <note xml:id="note-L213F2S1" oct="4" pname="e" accid="n" />
+                                 <note xml:id="note-L213F2S2" oct="5" pname="c" accid.ges="n" />
+                              </chord>
+                              <note xml:id="note-L215F2" dots="1" dur="2" oct="4" pname="g">
+                                 <accid xml:id="accid-L215F2" type="caution" accid="n" func="caution" />
+                              </note>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L212F1N1" n="2">
+                           <layer xml:id="layer-L212F1N1" n="1">
+                              <note xml:id="note-L215F1" dur="4" oct="3" pname="c">
+                                 <accid xml:id="accid-L215F1" type="caution" accid="n" func="caution" />
+                              </note>
+                              <chord xml:id="chord-L216F1" dur="4">
+                                 <note xml:id="note-L216F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L216F1S2" oct="4" pname="e" accid="n" />
+                              </chord>
+                              <chord xml:id="chord-L217F1" dur="4">
+                                 <note xml:id="note-L217F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L217F1S2" oct="4" pname="e" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L213F2-L215F2" staff="1" startid="#chord-L213F2" endid="#note-L215F2" />
+                        <dynam xml:id="dynam-L215F3" place="between" staff="1 2" tstamp="1.000000">sf</dynam>
+                        <pedal xml:id="pedal-L214F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L218F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L219" n="26">
+                        <staff xml:id="staff-L219F2N1" n="1">
+                           <layer xml:id="layer-L219F2N1" n="1">
+                              <tuplet xml:id="tuplet-L222F4-L224F4" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L222F4-L224F4">
+                                    <note xml:id="note-L222F4" dur="8" oct="4" pname="a" accid.ges="n" />
+                                    <note xml:id="note-L223F4" dur="8" oct="4" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L224F4" dur="8" oct="4" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L226F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L227F3" dur="4" oct="5" pname="d" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L219F1N1" n="2">
+                           <layer xml:id="layer-L219F1N1" n="1">
+                              <note xml:id="note-L222F1" type="placed" dur="4" oct="3" pname="f" stem.dir="down" accid.ges="n" />
+                              <note xml:id="note-L226F1" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L227F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                           </layer>
+                           <layer xml:id="layer-L219F2N2" n="2">
+                              <tuplet xml:id="tuplet-L222F2-L224F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L222F2-L224F2">
+                                    <note xml:id="note-L222F2" type="placed" dur="8" oct="4" pname="c" stem.dir="down" accid.ges="n" />
+                                    <note xml:id="note-L223F2" type="placed" dur="8" oct="3" pname="b" stem.dir="down" accid.ges="f" />
+                                    <note xml:id="note-L224F2" type="placed" dur="8" oct="3" pname="a" stem.dir="down" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L226F2" dur="4" oct="3" pname="b" accid.ges="f" />
+                              <space xml:id="space-L227F2" dur="4" />
+                           </layer>
+                           <layer xml:id="layer-L219F3N3" n="3">
+                              <note xml:id="note-L222F3" type="placed" dur="4" oct="4" pname="e" stem.dir="up" accid.ges="f" />
+                              <space xml:id="s129prb9" type="filler" dur="2" />
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L222F5" staff="1 2" tstamp="1.000000" tstamp2="0m+1.6667" form="dim" place="between" vgrp="100" />
+                        <slur xml:id="slur-L222F4-L224F4" staff="1" startid="#note-L222F4" endid="#note-L224F4" />
+                        <slur xml:id="slur-L222F2-L224F2" staff="2" startid="#note-L222F2" endid="#note-L224F2" />
+                     </measure>
+                     <measure xml:id="measure-L229" n="27">
+                        <staff xml:id="staff-L229F2N1" n="1">
+                           <layer xml:id="layer-L229F2N1" n="1">
+                              <chord xml:id="chord-L230F2" type="placed" dur="8" grace="unacc" stem.dir="up">
+                                 <note xml:id="note-L230F2S1" oct="4" pname="e" accid="n" />
+                                 <note xml:id="note-L230F2S2" oct="5" pname="c" accid.ges="n" />
+                              </chord>
+                              <note xml:id="note-L232F2" dots="1" dur="2" oct="4" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L229F1N1" n="2">
+                           <layer xml:id="layer-L229F1N1" n="1">
+                              <note xml:id="note-L232F1" dur="4" oct="3" pname="c" accid.ges="n" />
+                              <chord xml:id="chord-L233F1" dur="4">
+                                 <note xml:id="note-L233F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L233F1S2" oct="4" pname="e" accid="n" />
+                              </chord>
+                              <chord xml:id="chord-L234F1" dur="4">
+                                 <note xml:id="note-L234F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L234F1S2" oct="4" pname="e" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L230F2-L232F2" staff="1" startid="#chord-L230F2" endid="#note-L232F2" />
+                        <dynam xml:id="dynam-L232F3" place="between" staff="1 2" tstamp="1.000000">sf</dynam>
+                        <pedal xml:id="pedal-L231F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L235F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L236" n="28">
+                        <staff xml:id="staff-L236F2N1" n="1">
+                           <layer xml:id="layer-L236F2N1" n="1">
+                              <tuplet xml:id="tuplet-L239F4-L241F4" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L239F4-L241F4">
+                                    <note xml:id="note-L239F4" dur="8" oct="4" pname="a" accid.ges="n" />
+                                    <note xml:id="note-L240F4" dur="8" oct="4" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L241F4" dur="8" oct="4" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L243F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L244F3-L245F3">
+                                 <note xml:id="note-L244F3" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L245F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L236F1N1" n="2">
+                           <layer xml:id="layer-L236F1N1" n="1">
+                              <note xml:id="note-L239F1" type="placed" dur="4" oct="3" pname="f" stem.dir="down" accid.ges="n" />
+                              <note xml:id="note-L243F1" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L244F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <clef xml:id="clef-L247F1" shape="G" line="2" />
+                           </layer>
+                           <layer xml:id="layer-L236F2N2" n="2">
+                              <tuplet xml:id="tuplet-L239F2-L241F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L239F2-L241F2">
+                                    <note xml:id="note-L239F2" type="placed" dur="8" oct="4" pname="c" stem.dir="down" accid.ges="n" />
+                                    <note xml:id="note-L240F2" type="placed" dur="8" oct="3" pname="b" stem.dir="down" accid.ges="f" />
+                                    <note xml:id="note-L241F2" type="placed" dur="8" oct="3" pname="a" stem.dir="down" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L243F2" dur="4" oct="3" pname="b" accid.ges="f" />
+                              <space xml:id="space-L244F2" dur="4" />
+                              <clef xml:id="clef-L247F1b" shape="G" line="2" />
+                           </layer>
+                           <layer xml:id="layer-L236F3N3" n="3">
+                              <note xml:id="note-L239F3" type="placed" dur="4" oct="4" pname="e" stem.dir="up">
+                                 <accid xml:id="accid-L239F3" type="caution" accid="f" func="caution" />
+                              </note>
+                              <clef xml:id="clef-L247F1c" sameas="#clef-L247F1" shape="G" line="2" />
+                              <space xml:id="sprmk0u" type="filler" dur="2" />
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L239F4-L241F4" staff="1" startid="#note-L239F4" endid="#note-L241F4" />
+                        <slur xml:id="slur-L239F2-L241F2" staff="2" startid="#note-L239F2" endid="#note-L241F2" />
+                        <slur xml:id="slur-L244F3-L253F2" staff="1" startid="#note-L244F3" endid="#note-L253F2" />
+                     </measure>
+                     <measure xml:id="measure-L248" n="29">
+                        <staff xml:id="staff-L248F2N1" n="1">
+                           <layer xml:id="layer-L248F2N1" n="1">
+                              <tuplet xml:id="tuplet-L250F2-L252F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L250F2-L252F2">
+                                    <note xml:id="note-L250F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                    <note xml:id="note-L251F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L252F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L253F2" dur="4" oct="5" pname="e" accid="n" />
+                              <beam xml:id="beam-L254F2-L255F2">
+                                 <note xml:id="note-L254F2" dur="8" oct="5" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L255F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                           <layer xml:id="layer-L248F3N2" n="2">
+                              <note xml:id="note-L250F3" dur="4" oct="4" pname="b" accid="n" />
+                              <note xml:id="note-L253F3" dur="4" oct="4" pname="b" accid="f" />
+                              <note xml:id="note-L254F3" dur="4" oct="4" pname="b" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L248F1N1" n="2">
+                           <layer xml:id="layer-L248F1N1" n="1">
+                              <chord xml:id="chord-L250F1" dur="4">
+                                 <note xml:id="note-L250F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L250F1S2" oct="4" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L250F1S3" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L253F1" dur="4">
+                                 <note xml:id="note-L253F1S1" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L253F1S2" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L254F1" dur="4">
+                                 <note xml:id="note-L254F1S1" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L254F1S2" oct="4" pname="g" accid.ges="n" />
+                              </chord>
+                              <clef xml:id="clef-L256F1" shape="F" line="4" />
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L250F4" place="between" staff="1 2" tstamp="1.000000">p</dynam>
+                        <slur xml:id="slur-L254F2-L261F2" staff="1" startid="#note-L254F2" endid="#note-L261F2" />
+                     </measure>
+                     <measure xml:id="measure-L257" n="30">
+                        <staff xml:id="staff-L257F2N1" n="1">
+                           <layer xml:id="layer-L257F2N1" n="1">
+                              <tuplet xml:id="tuplet-L258F2-L260F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L258F2-L260F2">
+                                    <note xml:id="note-L258F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                    <note xml:id="note-L259F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                    <note xml:id="note-L260F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L261F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <beam xml:id="beam-L262F2-L263F2">
+                                 <note xml:id="note-L262F2" dur="8" oct="4" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L263F2" dur="8" oct="5" pname="c" accid.ges="n" />
+                              </beam>
+                           </layer>
+                           <layer xml:id="layer-L257F3N2" n="2">
+                              <note xml:id="note-L258F3" dur="4" oct="4" pname="a" accid.ges="n" />
+                              <note xml:id="note-L261F3" dur="4" oct="4" pname="a" accid="f" />
+                              <note xml:id="note-L262F3" dur="4" oct="4" pname="a" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L257F1N1" n="2">
+                           <layer xml:id="layer-L257F1N1" n="1">
+                              <chord xml:id="chord-L258F1" dur="4">
+                                 <note xml:id="note-L258F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L258F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L261F1" dur="4">
+                                 <note xml:id="note-L261F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L261F1S2" oct="4" pname="f" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L262F1" dur="4">
+                                 <note xml:id="note-L262F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L262F1S2" oct="4" pname="f" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L262F2-L268F2" staff="1" startid="#note-L262F2" endid="#note-L268F2" />
+                     </measure>
+                     <measure xml:id="measure-L264" n="31">
+                        <staff xml:id="staff-L264F2N1" n="1">
+                           <layer xml:id="layer-L264F2N1" n="1">
+                              <tuplet xml:id="tuplet-L265F2-L267F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L265F2-L267F2">
+                                    <note xml:id="note-L265F2" dur="8" oct="5" pname="d" accid="f" />
+                                    <note xml:id="note-L266F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                    <note xml:id="note-L267F2" dur="8" oct="5" pname="d" accid.ges="f" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L268F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                              <beam xml:id="beam-L269F2-L270F2">
+                                 <note xml:id="note-L269F2" dur="8" oct="5" pname="d" accid="n" />
+                                 <note xml:id="note-L270F2" dur="8" oct="5" pname="c" accid.ges="n" />
+                              </beam>
+                           </layer>
+                           <layer xml:id="layer-L264F3N2" n="2">
+                              <note xml:id="note-L265F3" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <note xml:id="note-L268F3" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <note xml:id="note-L269F3" dur="4" oct="4" pname="f" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L264F1N1" n="2">
+                           <layer xml:id="layer-L264F1N1" n="1">
+                              <chord xml:id="chord-L265F1" dur="4">
+                                 <note xml:id="note-L265F1S1" oct="3" pname="e" accid="n" />
+                                 <note xml:id="note-L265F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L265F1S3" oct="4" pname="e" accid="n" />
+                              </chord>
+                              <chord xml:id="chord-L268F1" dur="4">
+                                 <note xml:id="note-L268F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L268F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L268F1S3" oct="4" pname="e" accid="f" />
+                              </chord>
+                              <chord xml:id="chord-L269F1" dur="4">
+                                 <note xml:id="note-L269F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L269F1S2" oct="3" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L269F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L266F4" staff="1 2" tstamp="1.333333" tstamp2="0m+3.5000" form="cres" place="between" />
+                        <slur xml:id="slur-L268F3-L274F2" staff="1" startid="#note-L268F3" endid="#note-L274F2" />
+                     </measure>
+                     <measure xml:id="measure-L272" right="rptend" n="32">
+                        <staff xml:id="staff-L272F2N1" n="1">
+                           <layer xml:id="layer-L272F2N1" n="1">
+                              <note xml:id="note-L274F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L275F2" dur="4" oct="5" pname="b" accid.ges="f">
+                                 <artic xml:id="artic-L275F2" artic="stacc" />
+                              </note>
+                              <note xml:id="note-L276F2" dur="4" oct="6" pname="b" accid.ges="f">
+                                 <artic xml:id="artic-L276F2" artic="stacc" />
+                              </note>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L272F1N1" n="2">
+                           <layer xml:id="layer-L272F1N1" n="1">
+                              <chord xml:id="chord-L274F1" dur="4">
+                                 <note xml:id="note-L274F1S1" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L274F1S2" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <note xml:id="note-L275F1" dur="4" oct="2" pname="b" accid.ges="f">
+                                 <artic xml:id="artic-L275F1" artic="stacc" />
+                              </note>
+                              <note xml:id="note-L276F1" dur="4" oct="1" pname="b" accid.ges="f">
+                                 <artic xml:id="artic-L276F1" artic="stacc" />
+                              </note>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L275F3" place="between" staff="1 2" tstamp="2.000000">p</dynam>
+                        <pedal xml:id="pedal-L273F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L277F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                  </section>
+                  <section xml:id="label-C">
+                     <measure xml:id="measure-L278" n="33">
+                        <staff xml:id="staff-L278F2N1" n="1">
+                           <layer xml:id="layer-L278F2N1" n="1">
+                              <beam xml:id="beam-L281F2-L282F2">
+                                 <note xml:id="note-L281F2" dur="8" oct="4" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L282F2" dur="8" oct="4" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L283F2" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L284F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L278F1N1" n="2">
+                           <layer xml:id="layer-L278F1N1" n="1">
+                              <mRest xml:id="mrest-L281F1" />
+                           </layer>
+                        </staff>
+                        <dir xml:id="dir-L280F2" place="below" staff="1" tstamp="1.000000">
+                           <rend xml:id="rv7j2e5" fontstyle="italic">sotto voce</rend>
+                        </dir>
+                        <slur xml:id="slur-L281F2-L288F2" staff="1" startid="#note-L281F2" endid="#note-L288F2" />
+                     </measure>
+                     <measure xml:id="measure-L285" n="34">
+                        <staff xml:id="staff-L285F2N1" n="1">
+                           <layer xml:id="layer-L285F2N1" n="1">
+                              <note xml:id="note-L286F2" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <note xml:id="note-L287F2" dots="1" dur="4" oct="4" pname="f" accid="s" />
+                              <note xml:id="note-L288F2" dur="8" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L285F1N1" n="2">
+                           <layer xml:id="layer-L285F1N1" n="1">
+                              <mRest xml:id="mrest-L286F1" />
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L289" n="35">
+                        <staff xml:id="staff-L289F2N1" n="1">
+                           <layer xml:id="layer-L289F2N1" n="1">
+                              <beam xml:id="beam-L290F2-L291F2">
+                                 <note xml:id="note-L290F2" dur="8" oct="4" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L291F2" dur="8" oct="4" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L292F2" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L293F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L289F1N1" n="2">
+                           <layer xml:id="layer-L289F1N1" n="1">
+                              <mRest xml:id="mrest-L290F1" />
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L290F2-L299F2" staff="1" startid="#note-L290F2" endid="#note-L299F2" />
+                     </measure>
+                     <measure xml:id="measure-L294" n="36">
+                        <staff xml:id="staff-L294F2N1" n="1">
+                           <layer xml:id="layer-L294F2N1" n="1">
+                              <tuplet xml:id="tuplet-L295F2-L297F2" num="3" numbase="2" bracket.visible="false" num.format="count">
+                                 <beam xml:id="beam-L295F2-L297F2">
+                                    <note xml:id="note-L295F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                    <note xml:id="note-L296F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                                    <note xml:id="note-L297F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 </beam>
+                              </tuplet>
+                              <note xml:id="note-L298F2" dur="4" oct="4" pname="f" accid="s" />
+                              <note xml:id="note-L299F2" dur="4" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L294F1N1" n="2">
+                           <layer xml:id="layer-L294F1N1" n="1">
+                              <mRest xml:id="mrest-L295F1" />
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L300" n="37">
+                        <staff xml:id="staff-L300F2N1" n="1">
+                           <layer xml:id="layer-L300F2N1" n="1">
+                              <beam xml:id="beam-L302F2-L303F2">
+                                 <note xml:id="note-L302F2" dur="8" oct="4" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L303F2" dur="8" oct="4" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L304F2" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L306F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L300F1N1" n="2">
+                           <layer xml:id="layer-L300F1N1" n="1">
+                              <mRest xml:id="mrest-L302F1" />
+                           </layer>
+                        </staff>
+                        <dir xml:id="dir-L305F2" place="below" staff="1" tstamp="3.000000">
+                           <rend xml:id="r1b2nwp8" fontstyle="italic">poco cresc.</rend>
+                        </dir>
+                        <slur xml:id="slur-L302F2-L324F2" type="placed" staff="1" startid="#note-L302F2" endid="#note-L324F2" curvedir="above" />
+                     </measure>
+                     <measure xml:id="measure-L307" n="38">
+                        <staff xml:id="staff-L307F2N1" n="1">
+                           <layer xml:id="layer-L307F2N1" n="1">
+                              <beam xml:id="beam-L308F2-L309F2">
+                                 <note xml:id="note-L308F2" dur="8" oct="4" pname="b" accid="n" />
+                                 <note xml:id="note-L309F2" dur="8" oct="4" pname="b" accid="f" />
+                              </beam>
+                              <note xml:id="note-L310F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                              <beam xml:id="beam-L311F2-L312F2">
+                                 <note xml:id="note-L311F2" dur="8" oct="4" pname="a" accid="f" />
+                                 <note xml:id="note-L312F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L307F1N1" n="2">
+                           <layer xml:id="layer-L307F1N1" n="1">
+                              <mRest xml:id="mrest-L308F1" />
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L313" n="39">
+                        <staff xml:id="staff-L313F2N1" n="1">
+                           <layer xml:id="layer-L313F2N1" n="1">
+                              <beam xml:id="beam-L314F2-L315F2">
+                                 <note xml:id="note-L314F2" dur="8" oct="4" pname="f" accid="s" />
+                                 <note xml:id="note-L315F2" dur="8" oct="5" pname="c" accid="s" />
+                              </beam>
+                              <note xml:id="note-L316F2" dots="1" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L317F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L313F1N1" n="2">
+                           <layer xml:id="layer-L313F1N1" n="1">
+                              <mRest xml:id="mrest-L314F1" />
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L318" right="dbl" n="40">
+                        <staff xml:id="staff-L318F2N1" n="1">
+                           <layer xml:id="layer-L318F2N1" n="1">
+                              <beam xml:id="beam-L319F2-L324F2">
+                                 <note xml:id="note-L319F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L320F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L321F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L322F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L323F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L324F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L318F1N1" n="2">
+                           <layer xml:id="layer-L318F1N1" n="1">
+                              <mRest xml:id="mrest-L319F1" />
+                           </layer>
+                        </staff>
+                     </measure>
+                     <measure xml:id="measure-L325" n="41">
+                        <staff xml:id="staff-L325F2N1" n="1">
+                           <layer xml:id="layer-L325F2N1" n="1">
+                              <beam xml:id="beam-L327F2-L329F2">
+                                 <note xml:id="note-L327F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L328F2" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L329F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L330F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L331F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L325F1N1" n="2">
+                           <layer xml:id="layer-L325F1N1" n="1">
+                              <note xml:id="note-L327F1" dur="4" oct="2" pname="d" accid.ges="n" />
+                              <chord xml:id="chord-L330F1" dur="4">
+                                 <note xml:id="note-L330F1S1" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L330F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L330F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L331F1" dur="4">
+                                 <note xml:id="note-L331F1S1" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L331F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L331F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L327F3" place="between" staff="1 2" tstamp="1.000000">mf</dynam>
+                        <slur xml:id="slur-L328F2-L329F2" staff="1" startid="#note-L328F2" endid="#note-L329F2" />
+                        <pedal xml:id="pedal-L326F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L332F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L333" n="42">
+                        <staff xml:id="staff-L333F2N1" n="1">
+                           <layer xml:id="layer-L333F2N1" n="1">
+                              <note xml:id="note-L335F2" dots="1" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L337F2-L340F2">
+                                 <note xml:id="note-L337F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L339F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L340F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L333F1N1" n="2">
+                           <layer xml:id="layer-L333F1N1" n="1">
+                              <note xml:id="note-L335F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L336F1" dur="4">
+                                 <note xml:id="note-L336F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L336F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L336F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L339F1" dur="4">
+                                 <note xml:id="note-L339F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L339F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L339F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L337F3" staff="1 2" tstamp="2.500000" tstamp2="0m+3.5000" form="cres" place="between" />
+                        <pedal xml:id="pedal-L334F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L338F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <slur xml:id="slur-L337F2-L343F2" staff="1" startid="#note-L337F2" endid="#note-L343F2" />
+                     </measure>
+                     <measure xml:id="measure-L341" n="43">
+                        <staff xml:id="staff-L341F2N1" n="1">
+                           <layer xml:id="layer-L341F2N1" n="1">
+                              <beam xml:id="beam-L343F2-L345F2">
+                                 <note xml:id="note-L343F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L344F2" type="placed" dur="8" oct="5" pname="a" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L345F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L346F2" dur="4" oct="5" pname="f" accid.ges="n" />
+                              <note xml:id="note-L347F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L341F1N1" n="2">
+                           <layer xml:id="layer-L341F1N1" n="1">
+                              <note xml:id="note-L343F1" dur="4" oct="2" pname="a" accid.ges="n" />
+                              <chord xml:id="chord-L346F1" dur="4">
+                                 <note xml:id="note-L346F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L346F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L346F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L347F1" dur="4">
+                                 <note xml:id="note-L347F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L347F1S2" oct="3" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L347F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L344F2-L345F2" staff="1" startid="#note-L344F2" endid="#note-L345F2" />
+                        <pedal xml:id="pedal-L342F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L348F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L349" n="44">
+                        <staff xml:id="staff-L349F2N1" n="1">
+                           <layer xml:id="layer-L349F2N1" n="1">
+                              <note xml:id="note-L351F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <rest xml:id="rest-L352F2" dur="4" />
+                              <beam xml:id="beam-L353F2-L354F2">
+                                 <note xml:id="note-L353F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L354F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L349F1N1" n="2">
+                           <layer xml:id="layer-L349F1N1" n="1">
+                              <note xml:id="note-L351F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <chord xml:id="chord-L352F1" dur="4">
+                                 <note xml:id="note-L352F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L352F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L352F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L353F1" dur="4">
+                                 <note xml:id="note-L353F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L353F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L353F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L350F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L355F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L356" n="45">
+                        <staff xml:id="staff-L356F2N1" n="1">
+                           <layer xml:id="layer-L356F2N1" n="1">
+                              <beam xml:id="beam-L358F2-L360F2">
+                                 <note xml:id="note-L358F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L359F2" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L360F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L361F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L362F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L356F1N1" n="2">
+                           <layer xml:id="layer-L356F1N1" n="1">
+                              <rest xml:id="rest-L358F1" dur="4" />
+                              <chord xml:id="chord-L361F1" dur="4">
+                                 <note xml:id="note-L361F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L361F1S2" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L361F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L362F1" dur="4">
+                                 <note xml:id="note-L362F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L362F1S2" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L362F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L359F2-L360F2" staff="1" startid="#note-L359F2" endid="#note-L360F2" />
+                        <pedal xml:id="pedal-L357F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L363F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L364" n="46">
+                        <staff xml:id="staff-L364F2N1" n="1">
+                           <layer xml:id="layer-L364F2N1" n="1">
+                              <note xml:id="note-L365F2" type="placed" dur="8" oct="5" pname="c" grace="unacc" stem.dir="up" accid.ges="n" />
+                              <beam xml:id="beam-L367F2-L368F2">
+                                 <note xml:id="note-L367F2" dur="8" oct="4" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L368F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L369F2" dur="4" oct="4" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L371F2" dur="4">
+                                 <note xml:id="note-L371F2S1" oct="4" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L371F2S2" oct="5" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L364F1N1" n="2">
+                           <layer xml:id="layer-L364F1N1" n="1">
+                              <note xml:id="note-L367F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L369F1" dur="4">
+                                 <note xml:id="note-L369F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L369F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L371F1" dur="4">
+                                 <note xml:id="note-L371F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L371F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L365F2-L367F2" staff="1" startid="#note-L365F2" endid="#note-L367F2" />
+                        <dynam xml:id="dynam-L371F3" place="between" staff="1 2" tstamp="3.000000">fz</dynam>
+                        <pedal xml:id="pedal-L366F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L370F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <tie xml:id="tie-L371F2-L374F3" startid="#note-L371F2S1" endid="#note-L374F3" />
+                        <tie xml:id="tie-L371F1S1-L374F1S1" startid="#note-L371F1S1" endid="#note-L374F1S1" />
+                        <tie xml:id="tie-L371F1S2-L374F1S2" startid="#note-L371F1S2" endid="#note-L374F1S2" />
+                     </measure>
+                     <measure xml:id="measure-L372" n="47">
+                        <staff xml:id="staff-L372F2N1" n="1">
+                           <layer xml:id="layer-L372F2N1" n="1">
+                              <beam xml:id="beam-L374F2-L375F2">
+                                 <note xml:id="note-L374F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L375F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L376F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L377F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L372F3N2" n="2">
+                              <note xml:id="note-L374F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                              <note xml:id="note-L376F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L377F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L372F1N1" n="2">
+                           <layer xml:id="layer-L372F1N1" n="1">
+                              <chord xml:id="chord-L374F1" dur="4">
+                                 <note xml:id="note-L374F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L374F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L376F1" dur="4">
+                                 <note xml:id="note-L376F1S1" oct="2" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L376F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L377F1" dur="4">
+                                 <note xml:id="note-L377F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L377F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L377F4" place="between" staff="1 2" tstamp="3.000000">sf</dynam>
+                        <tie xml:id="tie-L377F3-L379F3" startid="#note-L377F3" endid="#note-L379F3" />
+                        <tie xml:id="tie-L377F1S1-L379F1S1" startid="#note-L377F1S1" endid="#note-L379F1S1" />
+                        <tie xml:id="tie-L377F1S2-L379F1S2" startid="#note-L377F1S2" endid="#note-L379F1S2" />
+                     </measure>
+                     <measure xml:id="measure-L378" n="48">
+                        <staff xml:id="staff-L378F2N1" n="1">
+                           <layer xml:id="layer-L378F2N1" n="1">
+                              <beam xml:id="beam-L379F2-L380F2">
+                                 <note xml:id="note-L379F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L380F2" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L381F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <note xml:id="note-L382F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L378F3N2" n="2">
+                              <note xml:id="note-L379F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                              <note xml:id="note-L381F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <note xml:id="note-L382F3" dur="4" oct="4" pname="e" accid.ges="f" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L378F1N1" n="2">
+                           <layer xml:id="layer-L378F1N1" n="1">
+                              <chord xml:id="chord-L379F1" dur="4">
+                                 <note xml:id="note-L379F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L379F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L381F1" dur="4">
+                                 <note xml:id="note-L381F1S1" oct="2" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L381F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L382F1" dur="4">
+                                 <note xml:id="note-L382F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L382F1S2" oct="3" pname="g" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L382F4" place="between" staff="1 2" tstamp="3.000000">sf</dynam>
+                     </measure>
+                     <measure xml:id="measure-L383" n="49">
+                        <staff xml:id="staff-L383F2N1" n="1">
+                           <layer xml:id="layer-L383F2N1" n="1">
+                              <beam xml:id="beam-L385F2-L386F2">
+                                 <note xml:id="note-L385F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L386F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L387F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L388F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                           <layer xml:id="layer-L383F3N2" n="2">
+                              <note xml:id="note-L385F3" dur="4" oct="4" pname="d" accid.ges="n" />
+                              <space xml:id="space-L387F3" dur="2" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L383F1N1" n="2">
+                           <layer xml:id="layer-L383F1N1" n="1">
+                              <note xml:id="note-L385F1" dur="4" oct="2" pname="f" accid="s" />
+                              <chord xml:id="chord-L387F1" dur="4">
+                                 <note xml:id="note-L387F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L387F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L388F1" dur="4">
+                                 <note xml:id="note-L388F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L388F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L384F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L390F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L391" n="50">
+                        <staff xml:id="staff-L391F2N1" n="1">
+                           <layer xml:id="layer-L391F2N1" n="1">
+                              <note xml:id="note-L392F2" dots="1" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L394F2-L396F2">
+                                 <note xml:id="note-L394F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L395F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L396F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L391F1N1" n="2">
+                           <layer xml:id="layer-L391F1N1" n="1">
+                              <note xml:id="note-L392F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L393F1" dur="4">
+                                 <note xml:id="note-L393F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L393F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L393F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L395F1" dur="4">
+                                 <note xml:id="note-L395F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L395F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L395F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L394F3" staff="1 2" tstamp="2.500000" tstamp2="0m+3.5000" form="cres" place="between" />
+                        <slur xml:id="slur-L394F2-L399F2" staff="1" startid="#note-L394F2" endid="#note-L399F2" />
+                     </measure>
+                     <measure xml:id="measure-L397" n="51">
+                        <staff xml:id="staff-L397F2N1" n="1">
+                           <layer xml:id="layer-L397F2N1" n="1">
+                              <beam xml:id="beam-L399F2-L401F2">
+                                 <note xml:id="note-L399F2" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L400F2" type="placed" dur="8" oct="5" pname="a" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L401F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L402F2" dur="4" oct="5" pname="f" accid.ges="n" />
+                              <note xml:id="note-L403F2" dur="4" oct="5" pname="c" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L397F1N1" n="2">
+                           <layer xml:id="layer-L397F1N1" n="1">
+                              <note xml:id="note-L399F1" dur="4" oct="2" pname="a" accid.ges="n" />
+                              <chord xml:id="chord-L402F1" dur="4">
+                                 <note xml:id="note-L402F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L402F1S2" oct="4" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L402F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                              <chord xml:id="chord-L403F1" dur="4">
+                                 <note xml:id="note-L403F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L403F1S2" oct="3" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L403F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L400F2-L401F2" staff="1" startid="#note-L400F2" endid="#note-L401F2" />
+                        <pedal xml:id="pedal-L398F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L404F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L405" n="52">
+                        <staff xml:id="staff-L405F2N1" n="1">
+                           <layer xml:id="layer-L405F2N1" n="1">
+                              <note xml:id="note-L407F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <rest xml:id="rest-L408F2" dur="4" />
+                              <beam xml:id="beam-L409F2-L410F2">
+                                 <note xml:id="note-L409F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L410F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L405F1N1" n="2">
+                           <layer xml:id="layer-L405F1N1" n="1">
+                              <note xml:id="note-L407F1" dur="4" oct="2" pname="b" accid.ges="f" />
+                              <chord xml:id="chord-L408F1" dur="4">
+                                 <note xml:id="note-L408F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L408F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L408F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L409F1" dur="4">
+                                 <note xml:id="note-L409F1S1" oct="3" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L409F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L409F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <pedal xml:id="pedal-L406F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L411F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L412" n="53">
+                        <staff xml:id="staff-L412F2N1" n="1">
+                           <layer xml:id="layer-L412F2N1" n="1">
+                              <beam xml:id="beam-L414F2-L416F2">
+                                 <note xml:id="note-L414F2" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L415F2" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L416F2" dur="8" oct="5" pname="e" accid.ges="f" />
+                              </beam>
+                              <note xml:id="note-L417F2" dur="4" oct="5" pname="d" accid.ges="n" />
+                              <note xml:id="note-L418F2" dur="4" oct="4" pname="a" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L412F1N1" n="2">
+                           <layer xml:id="layer-L412F1N1" n="1">
+                              <rest xml:id="rest-L414F1" dur="4" />
+                              <chord xml:id="chord-L417F1" dur="4">
+                                 <note xml:id="note-L417F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L417F1S2" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L417F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L418F1" dur="4">
+                                 <note xml:id="note-L418F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L418F1S2" oct="3" pname="f" accid.ges="s" />
+                                 <note xml:id="note-L418F1S3" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L415F2-L416F2" staff="1" startid="#note-L415F2" endid="#note-L416F2" />
+                        <slur xml:id="slur-L414F2-L418F2" staff="1" startid="#note-L414F2" endid="#note-L418F2" />
+                        <pedal xml:id="pedal-L413F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L419F1" type="endbar-25" staff="2" tstamp="4.000000" dir="up" vgrp="200" />
+                     </measure>
+                     <measure xml:id="measure-L420" n="54">
+                        <staff xml:id="staff-L420F2N1" n="1">
+                           <layer xml:id="layer-L420F2N1" n="1">
+                              <note xml:id="note-L422F2" dur="4" oct="4" pname="b" accid.ges="f" />
+                              <beam xml:id="beam-L423F2-L427F2">
+                                 <note xml:id="note-L423F2" dur="8" oct="4" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L424F2" dur="8" oct="5" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L426F2" dur="8" oct="5" pname="a" accid.ges="n" />
+                                 <note xml:id="note-L427F2" dur="8" oct="5" pname="g" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L420F1N1" n="2">
+                           <layer xml:id="layer-L420F1N1" n="1">
+                              <note xml:id="note-L422F1" dur="4" oct="2" pname="g" accid.ges="n" />
+                              <chord xml:id="chord-L423F1" dur="4">
+                                 <note xml:id="note-L423F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L423F1S2" oct="3" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L423F1S3" oct="4" pname="d" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L426F1" dur="4">
+                                 <note xml:id="note-L426F1S1" oct="3" pname="c" accid.ges="n" />
+                                 <note xml:id="note-L426F1S2" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L426F1S3" oct="4" pname="e" accid.ges="f" />
+                              </chord>
+                           </layer>
+                        </staff>
+                        <dynam xml:id="dynam-L423F3" place="between" staff="1 2" tstamp="2.000000">f</dynam>
+                        <slur xml:id="slur-L423F2-L427F2" staff="1" startid="#note-L423F2" endid="#note-L427F2" />
+                        <pedal xml:id="pedal-L421F1" staff="2" tstamp="1.000000" dir="down" vgrp="200" />
+                        <pedal xml:id="pedal-L425F1" staff="2" tstamp="3.000000" dir="up" vgrp="200" />
+                        <arpeg xml:id="arpeg-L426F1" plist="#chord-L426F1" />
+                     </measure>
+                     <measure xml:id="measure-L428" n="55">
+                        <staff xml:id="staff-L428F2N1" n="1">
+                           <layer xml:id="layer-L428F2N1" n="1">
+                              <beam xml:id="beam-L430F3-L436F3">
+                                 <note xml:id="note-L430F3" dur="8" oct="5" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L431F3" dur="8" oct="5" pname="f" accid.ges="n" />
+                                 <note xml:id="note-L432F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L433F3" type="placed" dur="8" oct="5" pname="f" grace="unacc" stem.dir="up" accid.ges="n" />
+                                 <note xml:id="note-L434F3" dur="8" oct="5" pname="e" accid.ges="f" />
+                                 <note xml:id="note-L435F3" dur="8" oct="5" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L436F3" dur="8" oct="5" pname="c" accid.ges="n" />
+                              </beam>
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L428F1N1" n="2">
+                           <layer xml:id="layer-L428F1N1" n="1">
+                              <rest xml:id="rest-L430F1" dur="4" />
+                              <chord xml:id="chord-L432F1" dur="4">
+                                 <note xml:id="note-L432F1S1" oct="3" pname="g" accid.ges="n" />
+                                 <note xml:id="note-L432F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                              <chord xml:id="chord-L435F1" dur="4">
+                                 <note xml:id="note-L435F1S1" oct="3" pname="f" accid="s" />
+                                 <note xml:id="note-L435F1S2" oct="4" pname="c" accid.ges="n" />
+                              </chord>
+                           </layer>
+                           <layer xml:id="layer-L428F2N2" n="2">
+                              <note xml:id="note-L430F2" dots="1" dur="2" oct="3" pname="d" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <hairpin xml:id="hairpin-L430F4" staff="1 2" tstamp="1.000000" tstamp2="0m+3.5000" form="dim" place="between" vgrp="100" />
+                        <slur xml:id="slur-L433F3-L434F3" staff="1" startid="#note-L433F3" endid="#note-L434F3" />
+                        <slur xml:id="slur-L430F3-L436F3" staff="1" startid="#note-L430F3" endid="#note-L436F3" />
+                     </measure>
+                     <measure xml:id="measure-L437" right="end" n="56">
+                        <staff xml:id="staff-L437F3N1" n="1">
+                           <layer xml:id="layer-L437F3N1" n="1">
+                              <beam xml:id="beam-L438F3-L439F3">
+                                 <note xml:id="note-L438F3" dur="8" oct="4" pname="b" accid.ges="f" />
+                                 <note xml:id="note-L439F3" dur="8" oct="4" pname="a" accid.ges="n" />
+                              </beam>
+                              <note xml:id="note-L440F3" dur="2" oct="4" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <staff xml:id="staff-L437F1N1" n="2">
+                           <layer xml:id="layer-L437F1N1" n="1">
+                              <rest xml:id="rest-L438F1" dur="4" />
+                              <chord xml:id="chord-L440F1" dur="2">
+                                 <note xml:id="note-L440F1S1" oct="3" pname="d" accid.ges="n" />
+                                 <note xml:id="note-L440F1S2" oct="3" pname="b" accid.ges="f" />
+                              </chord>
+                           </layer>
+                           <layer xml:id="layer-L437F2N2" n="2">
+                              <note xml:id="note-L438F2" dots="1" dur="2" oct="2" pname="g" accid.ges="n" />
+                           </layer>
+                        </staff>
+                        <slur xml:id="slur-L438F3-L440F3" staff="1" startid="#note-L438F3" endid="#note-L440F3" />
+                        <slur xml:id="slur-L438F2-L440F1" staff="2" startid="#note-L438F2" endid="#chord-L440F1" />
+                     </measure>
+                  </section>
+               </section>
+            </score>
+         </mdiv>
+      </body>
+   </music>
+</mei>

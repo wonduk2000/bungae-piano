@@ -46,7 +46,9 @@ h2{font:20px/1.2 Jua,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
 h3{font:17px/1.2 Jua,sans-serif;margin:0 0 8px}
 .list .grp{font-size:13px;color:var(--soft);margin:12px 0 6px}
 .list .grp:first-child{margin-top:0}
-.lvseg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.lvseg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.vrv>svg{display:block;width:100%!important;height:auto!important}
+.abcjs-cur use,g.abcjs-cur *{fill:var(--cur)!important}
 .lvseg button{min-height:36px;border:1px solid var(--line);background:var(--panel);border-radius:9px;font-size:13px;font-weight:600;padding:0 2px}
 .lvseg button[aria-pressed=true]{background:#ffd21f;border-color:#e3b800;color:#1d2340}
 @media(max-width:1180px){.lvseg{max-width:520px}}
@@ -183,7 +185,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:14px}
       <div class="lvseg" id="lvSeg"></div>
       <div class="grp" id="lvName"></div>
       <div class="pieces" id="baseList"></div>
-      <p class="note" id="lv6Note" hidden>6단계는 유명한 곡의 앞부분·주제 편곡이에요. 곡 전체 원본 악보는 저작권이 끝난 악보 도서관 <a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a>에서 PDF로 받아 ‘악보 추가’로 올리면 큰 화면에서 자동으로 흘러가요.</p>
+      <p class="note" id="lv6Note" hidden>‘전곡’ 악보는 Craig Stuart Sapp의 디지털 에디션(CC BY-NC-SA 4.0)을 그린 거예요. 다른 원본 악보는 <a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a>에서 PDF로 받아 ‘악보 추가’로 올리면 돼요.</p>
       <div class="grp">내 악보</div>
       <div class="pieces" id="myList"></div>
       <button class="btn sm" id="addPiece" style="margin-top:8px">+ 악보 추가 (사진·직접 입력)</button>
@@ -274,7 +276,9 @@ details summary{cursor:pointer;color:var(--soft);font-size:14px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=(t)=>`X:1\n%%staves {RH LH}\n${t}`;
-const LEVELS=['1단계 · 바이엘 상','2단계 · 바이엘 하','3단계 · 체르니100 준비','4단계 · 체르니100','5단계 · 체르니30 준비','6단계 · 어른 (중급 이상)'];
+const LEVELS=['1단계 · 바이엘 상','2단계 · 바이엘 하','3단계 · 체르니100 준비','4단계 · 체르니100','5단계 · 체르니30 준비','6단계 · 체르니30 (어른 중급)','7단계 · 체르니40 (소녀의 기도·녹턴 이상)'];
+const FULL=[{"id": "v-m545-1", "lv": 6, "title": "소나타 C장조 K.545 1악장", "by": "모차르트 · 전곡", "bpm": 120, "mei": "scores/m545-1.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m545-2", "lv": 6, "title": "소나타 C장조 K.545 2악장", "by": "모차르트 · 전곡", "bpm": 80, "mei": "scores/m545-2.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m545-3", "lv": 6, "title": "소나타 C장조 K.545 3악장", "by": "모차르트 · 전곡", "bpm": 112, "mei": "scores/m545-3.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-b20-1", "lv": 6, "title": "소나타 20번 Op.49-2 1악장", "by": "베토벤 · 전곡", "bpm": 120, "mei": "scores/b20-1.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b20-2", "lv": 6, "title": "소나타 20번 Op.49-2 2악장 (미뉴에트)", "by": "베토벤 · 전곡", "bpm": 132, "mei": "scores/b20-2.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b19-1", "lv": 6, "title": "소나타 19번 Op.49-1 1악장", "by": "베토벤 · 전곡", "bpm": 84, "mei": "scores/b19-1.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b19-2", "lv": 6, "title": "소나타 19번 Op.49-1 2악장", "by": "베토벤 · 전곡", "bpm": 138, "mei": "scores/b19-2.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-j-ent", "lv": 6, "title": "엔터테이너", "by": "조플린 · 전곡", "bpm": 100, "mei": "scores/j-ent.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-c-p4", "lv": 5, "title": "전주곡 Op.28-4 E단조", "by": "쇼팽 · 전곡", "bpm": 72, "mei": "scores/c-p4.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p7", "lv": 4, "title": "전주곡 Op.28-7 A장조", "by": "쇼팽 · 전곡", "bpm": 110, "mei": "scores/c-p7.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p20", "lv": 5, "title": "전주곡 Op.28-20 C단조", "by": "쇼팽 · 전곡", "bpm": 52, "mei": "scores/c-p20.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m68-2", "lv": 6, "title": "마주르카 Op.68-2 A단조", "by": "쇼팽 · 전곡", "bpm": 116, "mei": "scores/c-m68-2.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m67-2", "lv": 6, "title": "마주르카 Op.67-2 G단조", "by": "쇼팽 · 전곡", "bpm": 144, "mei": "scores/c-m67-2.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-b8-1", "lv": 7, "title": "비창 소나타 1악장", "by": "베토벤 · 소나타 8번 Op.13 · 전곡", "bpm": 228, "mei": "scores/b8-1.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b8-2", "lv": 7, "title": "비창 소나타 2악장", "by": "베토벤 · 소나타 8번 Op.13 · 전곡", "bpm": 40, "mei": "scores/b8-2.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b8-3", "lv": 7, "title": "비창 소나타 3악장", "by": "베토벤 · 소나타 8번 Op.13 · 전곡", "bpm": 208, "mei": "scores/b8-3.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b14-1", "lv": 7, "title": "월광 소나타 1악장", "by": "베토벤 · 소나타 14번 Op.27-2 · 전곡", "bpm": 54, "mei": "scores/b14-1.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b14-2", "lv": 7, "title": "월광 소나타 2악장", "by": "베토벤 · 소나타 14번 Op.27-2 · 전곡", "bpm": 184, "mei": "scores/b14-2.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b14-3", "lv": 7, "title": "월광 소나타 3악장", "by": "베토벤 · 소나타 14번 Op.27-2 · 전곡", "bpm": 154, "mei": "scores/b14-3.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-b17-3", "lv": 7, "title": "템페스트 소나타 3악장", "by": "베토벤 · 소나타 17번 Op.31-2 · 전곡", "bpm": 116, "mei": "scores/b17-3.mei", "tip": "느린 빠르기로 한 페이지씩. 어려운 마디는 구간 반복으로 손에 익혀요."}, {"id": "v-m331-1", "lv": 5, "title": "소나타 K.331 1악장 주제", "by": "모차르트 · 전곡", "bpm": 72, "mei": "scores/m331-1.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m331-2", "lv": 7, "title": "소나타 K.331 2악장 (미뉴에트)", "by": "모차르트 · 전곡", "bpm": 120, "mei": "scores/m331-2.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m331-3", "lv": 7, "title": "터키 행진곡 (K.331 3악장)", "by": "모차르트 · 전곡", "bpm": 112, "mei": "scores/m331-3.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m330-1", "lv": 7, "title": "소나타 C장조 K.330 1악장", "by": "모차르트 · 전곡", "bpm": 88, "mei": "scores/m330-1.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m332-1", "lv": 7, "title": "소나타 F장조 K.332 1악장", "by": "모차르트 · 전곡", "bpm": 144, "mei": "scores/m332-1.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-m310-1", "lv": 7, "title": "소나타 A단조 K.310 1악장", "by": "모차르트 · 전곡", "bpm": 120, "mei": "scores/m310-1.mei", "tip": "모차르트는 가볍고 또렷하게. 왼손 반주가 멜로디보다 크지 않게!"}, {"id": "v-c-p2", "lv": 7, "title": "전주곡 Op.28-2 A단조", "by": "쇼팽 · 전곡", "bpm": 48, "mei": "scores/c-p2.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p6", "lv": 7, "title": "전주곡 Op.28-6 B단조", "by": "쇼팽 · 전곡", "bpm": 60, "mei": "scores/c-p6.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p9", "lv": 7, "title": "전주곡 Op.28-9 E장조", "by": "쇼팽 · 전곡", "bpm": 36, "mei": "scores/c-p9.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p13", "lv": 7, "title": "전주곡 Op.28-13 F#장조", "by": "쇼팽 · 전곡", "bpm": 60, "mei": "scores/c-p13.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p15", "lv": 7, "title": "빗방울 전주곡 (Op.28-15)", "by": "쇼팽 · 전곡", "bpm": 104, "mei": "scores/c-p15.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p17", "lv": 7, "title": "전주곡 Op.28-17 Ab장조", "by": "쇼팽 · 전곡", "bpm": 108, "mei": "scores/c-p17.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-p21", "lv": 7, "title": "전주곡 Op.28-21 Bb장조", "by": "쇼팽 · 전곡", "bpm": 110, "mei": "scores/c-p21.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m6-1", "lv": 7, "title": "마주르카 Op.6-1", "by": "쇼팽 · 전곡", "bpm": 132, "mei": "scores/c-m6-1.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m7-1", "lv": 7, "title": "마주르카 Op.7-1", "by": "쇼팽 · 전곡", "bpm": 152, "mei": "scores/c-m7-1.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m17-4", "lv": 7, "title": "마주르카 Op.17-4", "by": "쇼팽 · 전곡", "bpm": 152, "mei": "scores/c-m17-4.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m24-1", "lv": 7, "title": "마주르카 Op.24-1", "by": "쇼팽 · 전곡", "bpm": 108, "mei": "scores/c-m24-1.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m30-2", "lv": 7, "title": "마주르카 Op.30-2", "by": "쇼팽 · 전곡", "bpm": 208, "mei": "scores/c-m30-2.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m33-2", "lv": 7, "title": "마주르카 Op.33-2", "by": "쇼팽 · 전곡", "bpm": 144, "mei": "scores/c-m33-2.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m33-4", "lv": 7, "title": "마주르카 Op.33-4", "by": "쇼팽 · 전곡", "bpm": 120, "mei": "scores/c-m33-4.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m63-3", "lv": 7, "title": "마주르카 Op.63-3", "by": "쇼팽 · 전곡", "bpm": 116, "mei": "scores/c-m63-3.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-c-m67-4", "lv": 7, "title": "마주르카 Op.67-4", "by": "쇼팽 · 전곡", "bpm": 138, "mei": "scores/c-m67-4.mei", "tip": "쇼팽은 노래하듯이. 페달 없이 먼저 정확히 친 다음 페달을 더해요."}, {"id": "v-j-maple", "lv": 7, "title": "메이플 리프 래그", "by": "조플린 · 전곡", "bpm": 100, "mei": "scores/j-maple.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-j-solace", "lv": 7, "title": "솔리스 (멕시코 세레나데)", "by": "조플린 · 전곡", "bpm": 84, "mei": "scores/j-solace.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-j-bethena", "lv": 7, "title": "베테나 (콘서트 왈츠)", "by": "조플린 · 전곡", "bpm": 144, "mei": "scores/j-bethena.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-j-elite", "lv": 7, "title": "엘리트 싱코페이션", "by": "조플린 · 전곡", "bpm": 100, "mei": "scores/j-elite.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-j-easy", "lv": 7, "title": "이지 위너스", "by": "조플린 · 전곡", "bpm": 72, "mei": "scores/j-easy.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}, {"id": "v-j-willow", "lv": 7, "title": "위핑 윌로우", "by": "조플린 · 전곡", "bpm": 88, "mei": "scores/j-willow.mei", "tip": "래그타임은 왼손 ‘쿵-짝’이 생명! 서두르지 말고 일정한 빠르기로."}];
+const ALL=()=>[...BASE,...FULL,...S.pieces];
 const hd=(m,l,q,k)=>`M:${m}\nL:${l}\nQ:1/4=${q}\nK:${k}\nV:RH clef=treble\nV:LH clef=bass\n`;
 const P=(id,lv,title,by,bpm,tip,m,l,k,rh,lh)=>({id,lv,title,by,bpm,tip,abc:H(hd(m,l,bpm,k)+`[V:RH] ${rh}\n[V:LH] ${lh}`)});
 const BASE=[
@@ -290,9 +294,6 @@ const BASE=[
  P('b-london',1,'런던 다리','영국 민요',100,'5번 손가락(새끼)이 약해지지 않게 소리를 끝까지 들어요.','4/4','1/4','C',
   'G A G F | E F G2 | D E F2 | E F G2 | G A G F | E F G2 | D2 G2 | E C3 |]',
   'C,4 | G,,2 C,2 | G,,4 | C,4 | C,4 | G,,2 C,2 | G,,4 | C,4 |]'),
- P('b-jingle',1,'징글벨','피어폰트',112,'3마디의 ‘미 솔 도. 레’ 리듬은 점4분음표예요. 하나-아-둘!','4/4','1/4','C',
-  'E E E2 | E E E2 | E G C3/2 D/ | E4 | F F F3/2 F/ | F E E E/E/ | E D D E | D2 G2 | E E E2 | E E E2 | E G C3/2 D/ | E4 | F F F F | F E E E/E/ | G G F D | C4 |]',
-  'C,4 | C,4 | C,4 | C,4 | F,4 | C,4 | G,,4 | G,,4 | C,4 | C,4 | C,4 | C,4 | F,4 | C,4 | G,,4 | C,4 |]'),
  P('b-mac',1,'올드 맥도날드','미국 민요',100,'G장조예요. 이 곡엔 파가 없지만 조표(♯)를 확인하는 습관을 들여요.','4/4','1/4','G',
   'G G G D | E E D2 | B B A A | G3 D | G G G D | E E D2 | B B A A | G4 |]',
   'G,4 | C2 G,2 | G,2 D2 | G,4 | G,4 | C2 G,2 | D2 D,2 | G,4 |]'),
@@ -306,62 +307,30 @@ const BASE=[
   '!1!G !2!A !3!B !1!c | !2!d !3!e !4!f !5!g | !5!g !4!f !3!e !2!d | !1!c !3!B !2!A !1!G | G4 |]',
   '!5!G,, !4!A,, !3!B,, !2!C, | !1!D, !3!E, !2!F, !1!G, | !1!G, !2!F, !3!E, !1!D, | !2!C, !3!B,, !4!A,, !5!G,, | G,,4 |]'),
  P('b-joy',2,'환희의 송가','베토벤 · 양손 편곡',96,'4마디와 8마디의 점4분음표 리듬(하나-아-둘)을 소리 내어 세면서 쳐 보세요.','4/4','1/4','C',
-  'E E F G | G F E D | C C D E | E3/2 D/ D2 | E E F G | G F E D | C C D E | D3/2 C/ C2 |]',
-  '[C,G,]4 | [B,,G,]4 | [C,G,]4 | G,,2 G,2 | [C,G,]4 | [B,,G,]4 | [C,G,]4 | [G,,F,]2 [C,E,]2 |]'),
+  'E E F G | G F E D | C C D E | E3/2 D/ D2 | E E F G | G F E D | C C D E | D3/2 C/ C2 | D D E C | D E/F/ E C | D E/F/ E D | C D G,2 | E E F G | G F E D | C C D E | D3/2 C/ C2 |]',
+  '[C,G,]4 | [B,,G,]4 | [C,G,]4 | G,,2 G,2 | [C,G,]4 | [B,,G,]4 | [C,G,]4 | [G,,F,]2 [C,E,]2 | G,,4 | G,,2 C,2 | G,,2 C,2 | G,,4 | [C,G,]4 | [B,,G,]4 | [C,G,]4 | [G,,F,]2 [C,E,]2 |]'),
  P('b-twinkle',2,'작은별 변주곡 주제','모차르트 · 쉬운 편곡',88,'왼손이 계속 움직이는 곡이에요. 왼손만 먼저 5번 쳐서 손에 익힌 다음 양손으로!','2/4','1/4','C',
   'c c | g g | a a | g2 | f f | e e | d d | c2 | g g | f f | e e | d2 | g g | f f | e e | d2 | c c | g g | a a | g2 | f f | e e | d d | c2 |]',
   'C, C | E C | F C | E C | D B, | C A, | F, G, | C,2 | E G | D G | C G | B, G | E G | D G | C G | B, G | C, C | E C | F C | E C | D B, | C A, | F, G, | C,2 |]'),
  P('b-row',2,'노를 저어라','영국 동요',66,'8분의 6박자예요. 한 마디를 ‘하나-둘’ 큰 두 박으로 느껴요.','6/8','1/8','C',
   'C3 C3 | C2 D E3 | E2 D E2 F | G6 | ccc GGG | EEE CCC | G2 F E2 D | C6 |]',
   'C,6 | C,6 | C,6 | C,6 | C,6 | C,6 | G,,6 | C,6 |]'),
- P('b-minuet',3,'미뉴에트 G장조','페촐트 · 왼손 쉬운 편곡',100,'3박자 춤곡이에요. 첫 박을 살짝 강하게, 8분음표는 고르게 굴려 주세요.','3/4','1/8','G',
-  'd2 GABc | d2 G2 G2 | e2 cdef | g2 G2 G2 | c2 dcBA | B2 cBAG | F2 GABG | A6 |\nd2 GABc | d2 G2 G2 | e2 cdef | g2 G2 G2 | c2 dcBA | B2 cBAG | A2 BAGF | G6 |]',
-  '[G,B,D]4 A,2 | B,6 | C6 | B,6 | A,6 | G,6 | D2 B,2 G,2 | D2 D,C B,A, |\nB,4 A,2 | B,2 G,4 | C6 | B,2 CB, A,G, | A,4 F,2 | G,4 B,2 | C2 D2 D,2 | G,4 G,,2 |]'),
  P('b-alberti',3,'알베르티 베이스 연습곡','번개냥 연습곡',80,'왼손 ‘도-솔-미-솔’은 손목을 살짝 굴리듯이. 오른손 멜로디가 더 크게 들리게 해요.','4/4','1/8','C',
   'E4 G4 | F4 D4 | E2 F2 G2 E2 | D8 | E4 G4 | F4 D4 | E2 D2 C2 D2 | C8 |]',
   'C,G,E,G, C,G,E,G, | B,,G,D,G, B,,G,D,G, | C,G,E,G, C,G,E,G, | B,,G,D,G, B,,G,D,G, | C,G,E,G, C,G,E,G, | B,,G,D,G, B,,G,D,G, | C,G,E,G, B,,G,D,G, | [C,E,G,]8 |]'),
  P('b-grace',3,'어메이징 그레이스','미국 찬송가',76,'붙임줄(⌒)로 이어진 음은 다시 치지 않고 길게 눌러요.','3/4','1/4','G',
   'D | G2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | d3- | d2 B | d2 B/G/ | B2 A | G2 E | D2 D | G2 B/G/ | B2 A | G3- | G2 |]',
   'z | G,3 | G,3 | C,3 | G,3 | G,3 | D,3 | G,3 | G,3 | G,3 | G,3 | C,3 | G,3 | G,3 | D,3 | G,3 | G,2 |]'),
- P('b-green',3,'그린슬리브스','영국 민요',84,'라단조예요. 솔♯이 나올 때마다 검은 건반! 마디마다 임시표를 다시 확인해요.','3/4','1/8','Am',
-  'A2 | c4 d2 | e3 f e2 | d4 B2 | G3 A B2 | c4 A2 | A3 ^G A2 | B4 ^G2 | E4 A2 | c4 d2 | e3 f e2 | d4 B2 | G3 A B2 | c3 B A2 | ^G3 ^F ^G2 | A6 |]',
-  'z2 | A,6 | C,6 | G,6 | E,6 | A,6 | E,6 | E,6 | E,6 | A,6 | C,6 | G,6 | E,6 | A,6 | E,6 | A,,6 |]'),
- P('b-canon',4,'캐논','파헬벨 · 쉬운 편곡',72,'왼손 8개 음이 계속 반복돼요. 왼손을 외우면 오른손에 집중할 수 있어요.','4/4','1/4','D',
-  'f2 e2 | d2 c2 | B2 A2 | B2 c2 | d2 c2 | B2 A2 | G2 F2 | G2 E2 | D F A G | F D F E | D B, D A | G B A G | F4 |]',
-  'D,2 A,,2 | B,,2 F,,2 | G,,2 D,,2 | G,,2 A,,2 | D,2 A,,2 | B,,2 F,,2 | G,,2 D,,2 | G,,2 A,,2 | D,2 A,,2 | B,,2 F,,2 | G,,2 D,,2 | G,,2 A,,2 | D,4 |]'),
- P('b-prelude',4,'프렐류드 C장조 (앞부분)','바흐 · 평균율 1권',66,'화음이 마디마다 바뀌어요. 먼저 각 마디를 화음으로 한꺼번에 눌러 보고, 그다음 펼쳐서 쳐요.','4/4','1/16','C',
-  'z2 Gce Gce z2 Gce Gce | z2 Adf Adf z2 Adf Adf | z2 Gdf Gdf z2 Gdf Gdf | z2 Gce Gce z2 Gce Gce | z2 Aea Aea z2 Aea Aea | z2 ^FAd FAd z2 ^FAd FAd | z2 Gdg Gdg z2 Gdg Gdg | z2 EGc EGc z2 EGc EGc | z2 EGc EGc z2 EGc EGc | z2 D^Fc DFc z2 D^Fc DFc | z2 DGB DGB z2 DGB DGB | [CEGc]16 |]',
-  '[CE]8 [CE]8 | [CD]8 [CD]8 | [B,D]8 [B,D]8 | [CE]8 [CE]8 | [CE]8 [CE]8 | [CD]8 [CD]8 | [B,D]8 [B,D]8 | [B,C]8 [B,C]8 | [A,C]8 [A,C]8 | [D,A,]8 [D,A,]8 | [G,B,]8 [G,B,]8 | C,16 |]'),
- P('b-elise',5,'엘리제를 위하여 (A 부분)','베토벤',66,'미-레♯-미 반복은 손목을 고정하고 손가락만 가볍게. 페달 없이 먼저 깨끗하게 쳐 봐요.','3/8','1/16','Am',
-  'e^d | e^d e B d c | A2 z C E A | B2 z E ^G B | c2 z E e^d | e^d e B d c | A2 z C E A | B2 z E c B | A6 |]',
-  'z2 | z6 | A,,E,A, z3 | E,,E,^G, z3 | A,,E,A, z3 | z6 | A,,E,A, z3 | E,,E,^G, z3 | A,,6 |]'),
  P('b-frere',1,'자크 형제','프랑스 민요',100,'같은 마디가 두 번씩 나와요. 두 번째는 조금 작게 쳐서 메아리처럼!','4/4','1/4','C',
   'C D E C | C D E C | E F G2 | E F G2 | G/A/G/F/ E C | G/A/G/F/ E C | C G, C2 | C G, C2 |]',
   'C,4 | C,4 | C,4 | C,4 | C,4 | C,4 | C,2 G,,2 | C,4 |]'),
  P('b-lune',1,'달빛 아래서','프랑스 민요',96,'9마디부터 손 위치가 아래로 내려가요. 미리 손을 옮길 준비!','4/4','1/4','C',
   'C C C D | E2 D2 | C E D D | C4 | C C C D | E2 D2 | C E D D | C4 | D D D D | A,2 A,2 | D C B, A, | G,4 | C C C D | E2 D2 | C E D D | C4 |]',
   'C,4 | C,2 G,,2 | C,2 G,,2 | C,4 | C,4 | C,2 G,,2 | C,2 G,,2 | C,4 | G,,4 | D,4 | G,,4 | G,,4 | C,4 | C,2 G,,2 | C,2 G,,2 | C,4 |]'),
- P('b-yankee',1,'양키 두들','미국 민요',108,'경쾌한 행진곡이에요. 손가락 끝으로 또렷하게!','4/4','1/4','C',
-  'C C D E | C E D G, | C C D E | C2 B,2 | C C D E | F E D C | B, G, A, B, | C2 C2 |]',
-  'C,4 | C,2 G,,2 | C,4 | C,2 G,,2 | C,4 | F,2 C,2 | G,,4 | C,4 |]'),
  P('b-buns',1,'핫 크로스 번','영국 동요',96,'3마디의 8분음표는 ‘하나-그리고’ 세면서 고르게.','4/4','1/4','C',
   'E D C2 | E D C2 | C/C/C/C/ D/D/D/D/ | E D C2 |]',
   'C,4 | C,4 | C,2 G,,2 | C,4 |]'),
- P('b-fate',6,'운명 교향곡 (도입부)','베토벤 · 피아노 편곡',108,'‘따다다단’ 세 음은 짧고 단단하게, 늘임표(𝄐)에서는 충분히 기다려요.','2/4','1/8','Cm',
-  'z GGG | E4- | !fermata!E4 | z FFF | D4- | D4- | !fermata!D4 |]',
-  'z G,G,G, | E,4- | !fermata!E,4 | z F,F,F, | D,4- | D,4- | !fermata!D,4 |]'),
- P('b-moon',6,'월광 소나타 1악장 (첫 4마디)','베토벤',54,'셋잇단음표를 아주 고르게. 오른손 엄지가 튀지 않게 손목을 낮게.','2/2','1/8','C#m',
-  '(3G,CE (3G,CE (3G,CE (3G,CE | (3G,CE (3G,CE (3G,CE (3G,CE | (3A,CE (3A,CE (3A,DF (3A,DF | (3G,^B,F (3G,CE (3G,CE (3F,^B,D | [G,CE]8 |]',
-  '[C,,C,]8 | [B,,,B,,]8 | [A,,,A,,]4 [F,,,F,,]4 | [G,,,G,,]8 | [C,,C,]8 |]'),
- P('b-gymno',6,'짐노페디 1번 (앞부분)','사티',72,'느리고 슬프게. 왼손 베이스는 길게 두고, 화음은 부드럽게 얹어요.','3/4','1/8','D',
-  'z6 | z6 | z6 | z6 | z4 f2 | a2 g2 f2 | c2 B2 c2 | d6 | A6 | F6- | F6- | F6- | F6 |]',
-  'G,,2 [B,DF]4 | D,,2 [A,CF]4 | G,,2 [B,DF]4 | D,,2 [A,CF]4 | G,,2 [B,DF]4 | D,,2 [A,CF]4 | G,,2 [B,DF]4 | D,,2 [A,CF]4 | G,,2 [B,DF]4 | D,,2 [A,CF]4 | G,,2 [B,DF]4 | D,,2 [A,CF]4 | D,,6 |]'),
- P('b-troll',6,'산왕의 궁전에서 (주제)','그리그 · 페르 귄트',112,'처음엔 아주 작고 느리게 시작해서, 반복할수록 빠르고 크게 만들어 보세요.','4/4','1/8','Bm',
-  'B,C DE FD F2 | ^EC ^E2 =EC E2 | B,C DE FD FB | AF DF A4 | F^G^AB c^Ac2 | d^Ad2 c^Ac2 | F^G^AB c^Acf | ec^Ac e4 |]',
-  'B,,2 F,2 B,,2 F,2 | B,,2 F,2 B,,2 F,2 | B,,2 F,2 B,,2 F,2 | B,,2 F,2 B,,2 F,2 | F,,2 C,2 F,,2 C,2 | F,,2 C,2 F,,2 C,2 | F,,2 C,2 F,,2 C,2 | F,,2 C,2 F,,2 C,2 |]'),
- P('b-largo',6,'신세계 교향곡 2악장 (꿈속의 고향)','드보르자크 · 피아노 편곡',60,'노래하듯이. 멜로디를 크게, 왼손 화음은 숨소리처럼 작게.','4/4','1/8','C',
-  'E3 G G4 | E3 D C4 | D2 E2 G2 E2 | D8 | E3 G G4 | E3 D C4 | D2 E2 D3 C | C8 |]',
-  '[C,E,G,]8 | [C,E,G,]4 [A,,C,F,]4 | [G,,B,,D,]8 | [G,,B,,D,]8 | [C,E,G,]8 | [C,E,G,]4 [A,,C,F,]4 | [G,,B,,F,]8 | [C,E,G,]8 |]'),
+
 ];
 const STEPS=['먼저 끝까지 들어보기','오른손만 느리게','왼손만 느리게','양손 느리게 (메트로놈)','원래 빠르기로','녹음하고 들어보기'];
 const TIPS=['어려운 마디만 ‘구간 반복’으로 골라서 5번! 곡 전체를 계속 치는 것보다 빨리 늘어요.','처음엔 빠르기를 60쯤으로 낮추고, 틀리지 않고 치는 게 먼저예요.','한 손씩 먼저, 그 다음 양손. 프로 피아니스트도 이렇게 연습해요.','‘하나, 둘, 셋’ 소리 내어 세면서 치면 박자가 흔들리지 않아요.','녹음해서 들어보면 칠 때는 몰랐던 부분이 들려요.','손가락 번호를 지키면 다음 곡이 훨씬 쉬워져요.','손목은 힘을 빼고, 손가락은 달걀을 쥔 것처럼 둥글게.','악보를 먼저 눈으로 읽어요. 올림표(♯)와 쉼표를 찾아 두면 실수가 줄어요.'];
@@ -428,13 +397,14 @@ function noteIn(m,sound){if(sound&&!muted)tone(m);lit(m,true);follow.onNote(m)}
 function noteOff(m){lit(m,false)}
 
 /* ---------- score ---------- */
-let piece=null,vis=null,tracks=[[],[]],events=[],mb=4,total=0,nMeas=1,hand='both';
+let MS=[0],piece=null,vis=null,tracks=[[],[]],events=[],mb=4,total=0,nMeas=1,hand='both';
 function curAbc(){return piece.abc||''}
 let bigOn=false,bigZ=1.3,muted=false;
 function render(){stop();const tid=bigOn?'bigSheet':'sheet',box=$(tid);$(bigOn?'sheet':'bigSheet').innerHTML='';$('photos').innerHTML='';
  if(piece.photos&&piece.photos.length)$('photos').innerHTML=piece.photos.map((p,i)=>`<figure><img src="${esc(u(p))}" alt="${esc(piece.title)} 악보 ${i+1}쪽"></figure>`).join('');
- const has=!!curAbc().trim();$('asBox').hidden=true;asStop();$('sheetBox').hidden=!has;$('transport').hidden=!has;
+ const has=!!(curAbc().trim()||piece.mei);$('asBox').hidden=true;asStop();$('sheetBox').hidden=!has;$('transport').hidden=!has;
  if(!has){if(bigOn)$('bigSheet').innerHTML=$('photos').innerHTML;$('asBox').hidden=!bigOn;$('status').textContent='사진 악보예요. 실제 피아노로 치면서 시간·횟수·녹음을 기록해 보세요.';return}
+ if(piece.mei){renderMei(tid,box);return}
  if(!window.ABCJS){box.innerHTML='<p style="padding:16px">악보 프로그램을 불러오지 못했어요. 새로고침해 주세요.</p>';return}
  const sc=bigOn?bigZ*(innerWidth<600?.75:1):(box.clientWidth<520?.8:1),w=Math.max(260,(bigOn?$('bigScroll').clientWidth-40:box.clientWidth-20)/sc);
  try{vis=ABCJS.renderAbc(tid,curAbc(),{add_classes:true,staffwidth:w,scale:sc,wrap:{minSpacing:1.6,maxSpacing:2.6,preferredMeasuresPerLine:w<480?2:4},paddingtop:4,paddingbottom:4,paddingleft:4,paddingright:4})[0];
@@ -442,9 +412,30 @@ function render(){stop();const tid=bigOn?'bigSheet':'sheet',box=$(tid);$(bigOn?'
   const mt=vis.getMeterFraction?vis.getMeterFraction():{num:4,den:4};mb=mt.num*4/mt.den;
   const tm=new ABCJS.TimingCallbacks(vis,{qpm:60});
   events=tm.noteTimings.filter(e=>e.type==='event').map(e=>{const b=e.milliseconds/1000,want=[[],[]];tracks.forEach((tr,i)=>tr.forEach(n=>{if(Math.abs(n.b-b)<1e-3)want[i].push(n.m)}));return {b,els:(e.elements||[]).flat(),want}});
-  total=Math.max(0,...tracks.flat().map(n=>n.b+n.d));nMeas=Math.max(1,Math.round(total/mb));
+  total=Math.max(0,...tracks.flat().map(n=>n.b+n.d));nMeas=Math.max(1,Math.round(total/mb));MS=Array.from({length:nMeas},(_,i)=>i*mb);
   $('loopA').max=$('loopB').max=nMeas;if(+$('loopB').value>nMeas)$('loopB').value=nMeas;
  }catch(e){box.innerHTML='<p style="padding:16px">악보 표기에 틀린 곳이 있어요.</p>';vis=null}}
+let VRV=null,vrvTk=null;const meiCache={},staffCache={};let renderTok=0;
+function loadVrv(){if(VRV)return VRV;VRV=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/verovio@4.3.1/dist/verovio-toolkit-wasm.js';
+ sc.onload=()=>{const m=verovio.module;const go=()=>{vrvTk=new verovio.toolkit();ok(vrvTk)};if(m.calledRun)go();else m.onRuntimeInitialized=go};sc.onerror=()=>{VRV=null;no(new Error('load'))};document.head.appendChild(sc)});return VRV}
+async function renderMei(tid,box){const tok=++renderTok,pc=piece;box.removeAttribute('style');vis=null;tracks=[[],[]];events=[];MS=[0];total=0;nMeas=1;
+ box.innerHTML='<p style="padding:24px;color:#5d6683">전곡 악보를 그리는 중이에요… (처음 한 번은 조금 걸려요)</p>';
+ try{const tk=await loadVrv();let mei=meiCache[pc.id];if(!mei){const r=await fetch(pc.mei);if(!r.ok)throw new Error('fetch');mei=meiCache[pc.id]=await r.text()}
+  if(tok!==renderTok)return;
+  let st=staffCache[pc.id];if(!st){st={};const d=new DOMParser().parseFromString(mei,'application/xml');for(const sf of d.getElementsByTagName('staff')){const n=+sf.getAttribute('n');for(const nt of sf.getElementsByTagName('note'))st[nt.getAttribute('xml:id')]=n}staffCache[pc.id]=st}
+  const W=(bigOn?$('bigScroll').clientWidth-40:$('sheetBox').clientWidth-24),sc=bigOn?Math.round(34*bigZ):(W<520?28:36);
+  tk.setOptions({pageWidth:Math.max(500,Math.floor(W*100/sc)),adjustPageHeight:true,breaks:'auto',scale:sc,footer:'none',header:'none',pageMarginLeft:30,pageMarginRight:30,pageMarginTop:30,pageMarginBottom:30,spacingSystem:12});
+  tk.loadData(mei);const n=tk.getPageCount();let html='';for(let i=1;i<=n;i++)html+=tk.renderToSVG(i);
+  if(tok!==renderTok)return;box.innerHTML='<div class="vrv">'+html+'</div>';
+  const tm=tk.renderToTimemap({includeMeasures:true}),open={},pit={};
+  const P=id=>pit[id]??(pit[id]=(tk.getMIDIValuesForElement(id)||{}).pitch);
+  const ms=[];for(const e of tm){const q=e.qstamp;if(e.measureOn)ms.push(q);
+   if(e.off)for(const id of e.off){const nt=open[id];if(nt){nt.d=Math.max(.05,q-nt.b);delete open[id]}}
+   if(e.on&&e.on.length){const want=[[],[]],els=[];for(const id of e.on){const m=P(id);if(m==null)continue;const h=(st[id]||1)===1?0:1;const nt={m,b:q,d:.5};tracks[h].push(nt);open[id]=nt;want[h].push(m);const el=document.getElementById(id);if(el)els.push(el)}events.push({b:q,els,want})}
+   total=Math.max(total,q)}
+  MS=ms.length?ms:[0];nMeas=MS.length;vis=true;$('loopA').max=$('loopB').max=nMeas;if(+$('loopB').value>nMeas)$('loopB').value=nMeas;
+  $('status').textContent=`${pc.title} 전곡 · ${n}쪽 · 마디 ${nMeas}개(반복 포함). 악보: Craig Stuart Sapp 디지털 에디션 (CC BY-NC-SA 4.0)`;
+ }catch(e){if(tok===renderTok)box.innerHTML='<p style="padding:24px">전곡 악보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.</p>'}}
 let curEls=[];
 function mark(i){curEls.forEach(e=>e.classList&&e.classList.remove('abcjs-cur'));curEls=[];if(i<0||!events[i])return;curEls=events[i].els;curEls.forEach(e=>e.classList&&e.classList.add('abcjs-cur'));
  const el=curEls[0];if(!el||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect();
@@ -452,7 +443,7 @@ function mark(i){curEls.forEach(e=>e.classList&&e.classList.remove('abcjs-cur'))
  else if(r.top<80||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:'smooth'})}
 const evAt=b=>{let i=-1;for(let k=0;k<events.length;k++){if(events[k].b<=b+1e-4)i=k;else break}return i};
 const useHand=i=>hand==='both'||(hand==='rh'&&i===0)||(hand==='lh'&&i===1);
-function range(){if(!loop)return [0,total];const a=Math.max(1,Math.min(nMeas,+$('loopA').value||1)),b=Math.max(a,Math.min(nMeas,+$('loopB').value||a));$('loopA').value=a;$('loopB').value=b;return [(a-1)*mb,b*mb]}
+function range(){if(!loop)return [0,total];const a=Math.max(1,Math.min(nMeas,+$('loopA').value||1)),b=Math.max(a,Math.min(nMeas,+$('loopB').value||a));$('loopA').value=a;$('loopB').value=b;return [MS[a-1]||0,b<MS.length?MS[b]:total]}
 
 /* ---------- playback ---------- */
 let play=null,loop=false,metro=false;
@@ -542,17 +533,18 @@ setInterval(()=>{if(Date.now()<tipHold)return;$('tip').textContent=TIPS[tipI++%T
 /* ---------- pieces list ---------- */
 function pieceBtn(p){return `<button class="pc" data-id="${esc(p.id)}" aria-current="${piece&&piece.id===p.id}"><b>${esc(p.title)}</b><span>${esc(p.by||(p.abc?'직접 입력한 악보':'사진 악보'))}${(day().reps[p.id]||0)?' · 오늘 '+day().reps[p.id]+'번':''}</span></button>`}
 let curLv=3;
-function paintList(){$('lvSeg').innerHTML=LEVELS.map((n,i)=>`<button data-lv="${i+1}" aria-pressed="${curLv===i+1}" title="${n}">${i+1}단계</button>`).join('');$('lvName').textContent=LEVELS[curLv-1]+` · ${BASE.filter(p=>p.lv===curLv).length}곡`;$('baseList').innerHTML=BASE.filter(p=>p.lv===curLv).map(pieceBtn).join('');$('lv6Note').hidden=curLv!==6;$('myList').innerHTML=S.pieces.length?S.pieces.map(pieceBtn).join(''):'<p class="note" style="margin:0 0 4px">교재 악보를 사진으로 찍어 추가해 보세요.</p>'}
+function paintList(){$('lvSeg').innerHTML=LEVELS.map((n,i)=>`<button data-lv="${i+1}" aria-pressed="${curLv===i+1}" title="${n}">${i+1}단계</button>`).join('');$('lvName').textContent=LEVELS[curLv-1]+` · ${[...BASE,...FULL].filter(p=>p.lv===curLv).length}곡`;$('baseList').innerHTML=[...BASE,...FULL].filter(p=>p.lv===curLv).map(pieceBtn).join('');$('lv6Note').hidden=curLv<4;$('myList').innerHTML=S.pieces.length?S.pieces.map(pieceBtn).join(''):'<p class="note" style="margin:0 0 4px">교재 악보를 사진으로 찍어 추가해 보세요.</p>'}
 document.querySelector('.list').addEventListener('click',e=>{const l=e.target.closest('[data-lv]');if(l){curLv=+l.dataset.lv;paintList();return}const b=e.target.closest('.pc');if(b)select(b.dataset.id)});
-function select(id){follow.stop();stop();piece=[...BASE,...S.pieces].find(p=>p.id===id)||BASE[0];
+const isBuiltin=()=>!S.pieces.some(p=>p.id===piece.id);
+function select(id){follow.stop();stop();piece=ALL().find(p=>p.id===id)||BASE[0];
  $('pTitle').textContent=piece.title;$('pBy').textContent=piece.by||'';if(piece.lv)curLv=piece.lv;$('pLvl').textContent=piece.lv?LEVELS[piece.lv-1]:'내 악보';$('pLvl').hidden=false;
- $('bigBtn').hidden=!piece.abc&&!(piece.photos||[]).length;$('pTools').innerHTML=piece.id.startsWith('b-')?'':`<button class="btn sm" id="editP">고치기</button><button class="btn sm" id="delP">삭제</button>`;
- if(!piece.id.startsWith('b-')){$('editP').onclick=()=>openAdd(piece);$('delP').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='삭제'}},2500);return}S.delPiece(piece.id);select(BASE[0].id)}}
+ $('bigBtn').hidden=!piece.abc&&!piece.mei&&!(piece.photos||[]).length;$('pTools').innerHTML=isBuiltin()?'':`<button class="btn sm" id="editP">고치기</button><button class="btn sm" id="delP">삭제</button>`;
+ if(!isBuiltin()){$('editP').onclick=()=>openAdd(piece);$('delP').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='정말 삭제?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='삭제'}},2500);return}S.delPiece(piece.id);select(BASE[0].id)}}
  $('bpm').value=piece.bpm||80;paintBpm();
  try{localStorage.setItem('bnp2-cur',piece.id)}catch(e){}
  render();paintList();paintTally();paintSteps();paintRecs();tipSay(piece.tip||'사진 악보는 먼저 눈으로 읽고, 한 손씩 천천히 쳐 보세요.')}
 function paintAll(){const keep=piece&&piece.id;$('goalSel').value=String(S.log.goal||20);paintHeader();paintDays();
- if(keep&&[...BASE,...S.pieces].some(p=>p.id===keep)){const p=[...BASE,...S.pieces].find(p=>p.id===keep);if(p!==piece&&!play&&!follow.on){piece=p;render()}paintList();paintTally();paintSteps();paintRecs()}
+ if(keep&&ALL().some(p=>p.id===keep)){const p=ALL().find(p=>p.id===keep);if(p!==piece&&!play&&!follow.on){piece=p;render()}paintList();paintTally();paintSteps();paintRecs()}
  $('saveNote').textContent=S.mode==='cloud'?'연습 기록·악보·녹음은 내 계정에 저장돼요.':'연습 기록·악보 사진·녹음은 이 기기 안에 저장돼요.'}
 
 /* ---------- add / edit piece ---------- */
@@ -602,10 +594,10 @@ $('pctSeg').onclick=e=>{const b=e.target.closest('button');if(b)setBpm((piece.bp
 $('metroBtn').onclick=()=>{metro=!metro;$('metroBtn').classList.toggle('on',metro);$('metroBtn').setAttribute('aria-pressed',metro);if(!play&&metro){/* metronome alone */start.metOnly=true}};
 $('loopBtn').onclick=()=>{loop=!loop;$('loopBtn').classList.toggle('on',loop);if(play)start();if(follow.on)follow.begin()};
 ['loopA','loopB'].forEach(id=>$(id).onchange=()=>{if(play)start()});
-let rz=0;const RO=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(piece&&!play&&!follow.on&&vis)render()},250)});RO.observe($('sheetBox'));RO.observe($('bigScroll'));
+let rz=0,lastW={};const RO=new ResizeObserver(es=>{let ch=false;for(const e of es){const w=Math.round(e.contentRect.width);if(lastW[e.target.id]!==w){if(lastW[e.target.id]!=null)ch=true;lastW[e.target.id]=w}}if(!ch)return;clearTimeout(rz);rz=setTimeout(()=>{if(piece&&!play&&!follow.on&&vis)render()},300)});RO.observe($('sheetBox'));RO.observe($('bigScroll'));
 $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').classList.toggle('on',muted);$('muteBtn').setAttribute('aria-pressed',muted);$('muteBtn').textContent=muted?'소리 켜기':'소리 끄기'};
 const tHome=$('transport').parentNode,tNext=$('sheetBox');
-function openBig(){if(!piece.abc&&!(piece.photos||[]).length)return;bigOn=true;$('big').hidden=false;$('bigTitle').textContent=piece.title;$('tSlot').replaceWith($('transport'));$('transport').id='transport';document.body.style.overflow='hidden';
+function openBig(){if(!piece.abc&&!piece.mei&&!(piece.photos||[]).length)return;bigOn=true;$('big').hidden=false;$('bigTitle').textContent=piece.title;$('tSlot').replaceWith($('transport'));$('transport').id='transport';document.body.style.overflow='hidden';
  try{$('big').requestFullscreen&&$('big').requestFullscreen().catch(()=>{})}catch(e){}render();$('bigScroll').scrollTop=0;tipSay('큰 화면에서 ‘들어보기’를 누르면 악보가 저절로 넘어가요. 소리를 끄면 악보만 흘러가요.')}
 function closeBig(){bigOn=false;asStop();stop();follow.stop();const t=$('transport');t.insertAdjacentHTML('beforebegin','<span id="tSlot"></span>');tHome.insertBefore(t,tNext);$('big').hidden=true;document.body.style.overflow='';
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}render()}
@@ -621,7 +613,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&bigOn)closeBig()});
 $('sizeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;bigZ=+b.dataset.z;$('sizeSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!play&&!follow.on)render()};
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||!$('addModal').hidden)return;if(e.code==='Space'){e.preventDefault();$('playBtn').click()}});
 
-buildKb();S.load();let first='b-minuet';try{first=localStorage.getItem('bnp2-cur')||first}catch(e){}
+buildKb();S.load();let first='b-joy';try{first=localStorage.getItem('bnp2-cur')||first}catch(e){}
 paintAll();select(first);$('tip').textContent=TIPS[0];
 S.init();
 }
@@ -634,6 +626,6 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
   const busy=document.querySelector('#playBtn')&&document.querySelector('#playBtn').textContent.includes('멈춤');
   if(!busy)location.reload();});}
 </script>
-<!-- build 202612021227 -->
+<!-- build 202612021316 -->
 </body>
 </html>
